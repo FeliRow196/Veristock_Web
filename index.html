@@ -133,6 +133,7 @@
                         <button onclick="filtrarMapa('almacenes'); activarFiltro(this);" class="filtro-btn" style="flex-shrink: 0; background: white; border: 1px solid #E2E8F0; padding: 8px 16px; border-radius: 20px; color: #1E293B; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.02); display: inline-flex; align-items: center; gap: 6px;"><img src="img/Almacen.png" style="width: 18px; height: 18px; object-fit: contain;" alt="Almacen"> Almacenes</button>
                         <button onclick="filtrarMapa('tiendas'); activarFiltro(this);" class="filtro-btn" style="flex-shrink: 0; background: white; border: 1px solid #E2E8F0; padding: 8px 16px; border-radius: 20px; color: #1E293B; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.02); display: inline-flex; align-items: center; gap: 6px;"><img src="img/Tienda.png" style="width: 18px; height: 18px; object-fit: contain;" alt="Tienda"> Tiendas</button>
                         <button onclick="filtrarMapa('petshops'); activarFiltro(this);" class="filtro-btn" style="flex-shrink: 0; background: white; border: 1px solid #E2E8F0; padding: 8px 16px; border-radius: 20px; color: #1E293B; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.02); display: inline-flex; align-items: center; gap: 6px;"><img src="img/Petshop.png" style="width: 18px; height: 18px; object-fit: contain;" alt="Petshop"> Petshops</button>
+                        <button onclick="filtrarMapa('puntos_verdes'); activarFiltro(this);" class="filtro-btn" style="flex-shrink: 0; background: white; border: 1px solid #E2E8F0; padding: 8px 16px; border-radius: 20px; color: #1E293B; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.02); display: inline-flex; align-items: center; gap: 6px;"><img src="img/Punto_Verde.png" style="width: 18px; height: 18px; object-fit: contain;" alt="Punto Verde"> Puntos Verdes</button>
                     </div>
 
                     <style>
@@ -162,7 +163,7 @@
                     </div>
                     
                     <div style="display: flex; justify-content: center; background: white; padding: 4px; border-radius: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); gap: 4px; margin-top: 16px; width: max-content; margin-left: auto; margin-right: auto; border: 1px solid #E2E8F0;">
-                        <button onclick="slideMap(0)" id="dot-map-0" style="background: #2D8B71; color: white; border: none; padding: 10px 20px; border-radius: 20px; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(45, 139, 113, 0.3);">🏪 Comercios</button>
+                        <button onclick="slideMap(0)" id="dot-map-0" style="background: #2D8B71; color: white; border: none; padding: 10px 20px; border-radius: 20px; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(45, 139, 113, 0.3);">🏪 Empresas</button>
                         <button onclick="slideMap(1)" id="dot-map-1" style="background: transparent; color: #64748B; border: none; padding: 10px 20px; border-radius: 20px; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 6px;">🛻 Asistencia Ruta</button>
                     </div>
                     
@@ -321,7 +322,7 @@
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
                             </div>
                             <div>
-                                <h3 style="font-size: 15px; font-weight: 700; color: #1E293B; margin-bottom: 4px;">Comercio</h3>
+                                <h3 style="font-size: 15px; font-weight: 700; color: #1E293B; margin-bottom: 4px;">Empresa</h3>
                                 <p style="font-size: 12px; color: #64748B; margin: 0;">Gestiona tu inventario local, alertas y promociones.</p>
                             </div>
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" style="margin-left: auto;"><polyline points="9 18 15 12 9 6"></polyline></svg>
@@ -352,18 +353,22 @@
                 </div>
             </div>
 
-            <!-- REGISTRO COMERCIO -->
+            <!-- REGISTRO EMPRESA -->
             <div id="vista-registro-comercio" style="display: none;">
                 <div class="header" style="padding-top: 24px;">
                     <button onclick="document.getElementById('vista-registro-comercio').style.display='none'; document.getElementById('vista-empresa-menu').style.display='block';" style="background: none; border: none; color: #1E293B; cursor: pointer; display: flex; align-items: center; padding: 8px;">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                     </button>
-                    <h1 style="margin-left: 8px; font-size: 20px;">Registro Comercio</h1>
+                    <h1 style="margin-left: 8px; font-size: 20px;">Registro Empresa</h1>
                 </div>
                 <div class="main-panel" style="background-color: #F8FAFC; padding-top: 15px;">
                     <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 20px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Nombre del comercio</label>
+                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Nombre de la empresa</label>
                         <input type="text" placeholder="Ej: Ferretería San Juan" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box;">
+                        
+                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">RUT de la empresa</label>
+                        <input type="text" placeholder="Ej: 76.543.210-K" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box;">
+
                         
                         <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Nombre del propietario</label>
                         <input type="text" placeholder="Ej: Juan Pérez" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box;">
@@ -377,7 +382,7 @@
                         <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Ubicación de la tienda</label>
                         <input type="text" placeholder="Ej: Av. Los Carrera 123, Concepción" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 24px; background-color: #F8FAFC; box-sizing: border-box;">
 
-                        <button onclick="completarRegistro('comercio')" style="background: #2D8B71; color: white; border: none; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 14px; width: 100%; cursor: pointer;">Registrar Comercio</button>
+                        <button onclick="completarRegistro('comercio')" style="background: #2D8B71; color: white; border: none; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 14px; width: 100%; cursor: pointer;">Registrar Empresa</button>
                     </div>
                 </div>
             </div>
@@ -464,6 +469,24 @@
                             <label for="licencia-gruas" style="color: #2D8B71; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px;">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
                                 Subir Foto
+                            </label>
+                        </div>
+                        
+                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Foto de los papeles actualizados de la grúa</label>
+                        <div style="width: 100%; padding: 12px; border-radius: 12px; border: 1px dashed #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box; display: flex; justify-content: center; align-items: center; cursor: pointer;">
+                            <input type="file" style="display: none;" id="papeles-gruas">
+                            <label for="papeles-gruas" style="color: #2D8B71; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                Subir Foto
+                            </label>
+                        </div>
+
+                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Hoja de vida del conductor</label>
+                        <div style="width: 100%; padding: 12px; border-radius: 12px; border: 1px dashed #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box; display: flex; justify-content: center; align-items: center; cursor: pointer;">
+                            <input type="file" style="display: none;" id="hoja-vida-conductor">
+                            <label for="hoja-vida-conductor" style="color: #2D8B71; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                Subir Documento/Foto
                             </label>
                         </div>
                         
