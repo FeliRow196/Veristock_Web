@@ -454,7 +454,13 @@ function setActive(element, viewId) {
         'vista-mensajes', 
         'vista-reclamos',
         'vista-verificador',
-        'vista-empresa'
+        'vista-empresa-menu',
+        'vista-empresa',
+        'vista-gruas',
+        'vista-registro-comercio',
+        'vista-registro-verificador',
+        'vista-registro-vulcanizacion',
+        'vista-registro-gruas'
     ];
 
     // 4. Ocultar todas las vistas de manera segura (evita errores si falta alguna)
@@ -516,23 +522,41 @@ function cambiarRol(rol) {
     body.classList.remove('theme-verificador', 'theme-empresa');
     
     // 2. Aplicar nuevo tema y redirigir
-    if (rol === 'verificador') {
-        body.classList.add('theme-verificador');
-        setActive(document.querySelectorAll('.nav-item')[2], 'vista-verificador'); // Perfil index 2
-    } else if (rol === 'empresa') {
+    if (rol === 'empresa') {
         body.classList.add('theme-empresa');
-        setActive(document.querySelectorAll('.nav-item')[2], 'vista-empresa'); // Perfil index 2
+        setActive(document.querySelectorAll('.nav-item')[2], 'vista-empresa-menu'); // Perfil index 2
     } else {
         // Usuario (default)
         setActive(document.querySelectorAll('.nav-item')[2], 'vista-perfil');
     }
 }
 
+function irASubRol(subrol) {
+    const body = document.body;
+    if (subrol === 'verificador') {
+        body.classList.add('theme-verificador');
+        setActive(document.querySelectorAll('.nav-item')[2], 'vista-verificador');
+    } else if (subrol === 'comercio') {
+        body.classList.add('theme-empresa');
+        setActive(document.querySelectorAll('.nav-item')[2], 'vista-empresa');
+    } else if (subrol === 'gruas' || subrol === 'vulcanizacion') {
+        body.classList.add('theme-empresa'); 
+        setActive(document.querySelectorAll('.nav-item')[2], 'vista-gruas');
+    }
+}
+
+function mostrarRegistro(tipo) {
+    setActive(null, 'vista-registro-' + tipo);
+}
+
+function completarRegistro(tipo) {
+    alert('Registro completado exitosamente.');
+    irASubRol(tipo);
+}
+
 function abrirPerfil(element) {
-    if (rolActual === 'verificador') {
-        setActive(element, 'vista-verificador');
-    } else if (rolActual === 'empresa') {
-        setActive(element, 'vista-empresa');
+    if (rolActual === 'empresa') {
+        setActive(element, 'vista-empresa-menu');
     } else {
         setActive(element, 'vista-perfil');
     }
@@ -607,7 +631,13 @@ function cerrarSesionApp() {
             'vista-mensajes', 
             'vista-reclamos',
             'vista-verificador',
-            'vista-empresa'
+            'vista-empresa-menu',
+            'vista-empresa',
+            'vista-gruas',
+            'vista-registro-comercio',
+            'vista-registro-verificador',
+            'vista-registro-vulcanizacion',
+            'vista-registro-gruas'
         ];
         
         vistas.forEach(id => {
@@ -947,5 +977,27 @@ function enviarMensajeVulca() {
         container.appendChild(msgDiv);
         input.value = '';
         container.scrollTop = container.scrollHeight;
+    }
+}
+
+function filtrarChats(query) {
+    const contenedor = document.getElementById('chats-container');
+    if (!contenedor) return;
+    
+    query = query.toLowerCase().trim();
+    
+    const chats = contenedor.children;
+    
+    for (let i = 0; i < chats.length; i++) {
+        const chat = chats[i];
+        const h4 = chat.querySelector('h4');
+        if (h4) {
+            const name = h4.textContent.toLowerCase();
+            if (name.includes(query)) {
+                chat.style.display = 'flex';
+            } else {
+                chat.style.display = 'none';
+            }
+        }
     }
 }
