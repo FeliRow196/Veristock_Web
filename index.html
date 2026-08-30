@@ -82,25 +82,57 @@
                         </div>
                     </div>
 
-                    <div id="contenedor-tiendas-desbloqueadas" style="display: none; margin-bottom: 24px;">
-                        <h3 style="font-size: 15px; color: #1E293B; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                            Tiendas Desbloqueadas Recientemente
+                    <!-- PROMOCIONES DESTACADAS -->
+                    <div style="margin-bottom: 24px;">
+                        <h3 style="font-size: 15px; color: #1E293B; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;">
+                            <span>⭐ Promociones Destacadas</span>
+                            <span style="font-size: 12px; color: #2D8B71; font-weight: 600; cursor: pointer;" onclick="document.querySelectorAll('.nav-item')[1].click();">Ver todas</span>
                         </h3>
-                        <div id="lista-tiendas-desbloqueadas" style="display: flex; flex-direction: column; gap: 12px;">
-                            <!-- JS will populate this -->
+                        
+                        <div style="display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; margin-right: -24px; padding-right: 24px;">
+                            <!-- Promoción 1 -->
+                            <div style="min-width: 140px; background: white; border-radius: 16px; border: 1px solid #E2E8F0; padding: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); cursor: pointer;" onclick="document.querySelectorAll('.nav-item')[1].click(); setTimeout(() => { document.getElementById('input-busqueda').value = 'cemento'; buscarProducto('cemento'); }, 100);">
+                                <div style="background: #F8FAFC; border-radius: 12px; padding: 8px; text-align: center; margin-bottom: 8px;">
+                                    <img src="img/Ferretería.png" alt="Sodimac" style="height: 48px; object-fit: contain;">
+                                </div>
+                                <span style="display: inline-block; background: #FEF2F2; color: #EF4444; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; margin-bottom: 4px;">-20% DSCTO</span>
+                                <h4 style="font-size: 13px; font-weight: 600; color: #1E293B; margin: 0 0 4px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Cemento Melón 25kg</h4>
+                                <p style="font-size: 11px; color: #64748B; margin: 0 0 4px 0;">Sodimac Centro</p>
+                                <div style="display: flex; align-items: baseline; gap: 6px;">
+                                    <span style="font-size: 14px; font-weight: 800; color: #1E293B;">$3.990</span>
+                                    <span style="font-size: 10px; color: #94A3B8; text-decoration: line-through;">$4.990</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Promoción 2 -->
+                            <div style="min-width: 140px; background: white; border-radius: 16px; border: 1px solid #E2E8F0; padding: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); cursor: pointer;" onclick="document.querySelectorAll('.nav-item')[1].click(); setTimeout(() => { document.getElementById('input-busqueda').value = 'arena gatos'; buscarProducto('arena gatos'); }, 100);">
+                                <div style="background: #F8FAFC; border-radius: 12px; padding: 8px; text-align: center; margin-bottom: 8px;">
+                                    <img src="img/Petshop.png" alt="Pet Happy" style="height: 48px; object-fit: contain;">
+                                </div>
+                                <span style="display: inline-block; background: #FEF2F2; color: #EF4444; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; margin-bottom: 4px;">-15% DSCTO</span>
+                                <h4 style="font-size: 13px; font-weight: 600; color: #1E293B; margin: 0 0 4px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Arena Gatos Premium</h4>
+                                <p style="font-size: 11px; color: #64748B; margin: 0 0 4px 0;">Pet Happy</p>
+                                <div style="display: flex; align-items: baseline; gap: 6px;">
+                                    <span style="font-size: 14px; font-weight: 800; color: #1E293B;">$8.500</span>
+                                    <span style="font-size: 10px; color: #94A3B8; text-decoration: line-through;">$10.000</span>
+                                </div>
+                            </div>
+
+                            <!-- Promoción 3 -->
+                            <div style="min-width: 140px; background: white; border-radius: 16px; border: 1px solid #E2E8F0; padding: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); cursor: pointer;" onclick="document.querySelectorAll('.nav-item')[1].click(); setTimeout(() => { document.getElementById('input-busqueda').value = 'leche'; buscarProducto('leche'); }, 100);">
+                                <div style="background: #F8FAFC; border-radius: 12px; padding: 8px; text-align: center; margin-bottom: 8px;">
+                                    <img src="img/Almacen.png" alt="Minimarket" style="height: 48px; object-fit: contain;">
+                                </div>
+                                <span style="display: inline-block; background: #FEFCE8; color: #CA8A04; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 4px; margin-bottom: 4px;">¡ÚLTIMOS!</span>
+                                <h4 style="font-size: 13px; font-weight: 600; color: #1E293B; margin: 0 0 4px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Leche Descremada 1L</h4>
+                                <p style="font-size: 11px; color: #64748B; margin: 0 0 4px 0;">Almacén Don Tito</p>
+                                <div style="display: flex; align-items: baseline; gap: 6px;">
+                                    <span style="font-size: 14px; font-weight: 800; color: #1E293B;">$990</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <div id="contenedor-asistencias-solicitadas" style="display: none; margin-bottom: 24px;">
-                        <h3 style="font-size: 15px; color: #1E293B; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                            Asistencias en Ruta Solicitadas
-                        </h3>
-                        <div id="lista-asistencias-solicitadas" style="display: flex; flex-direction: column; gap: 12px;">
-                            <!-- JS will populate this -->
-                        </div>
-                    </div>
 
                 </div>
             </div>
@@ -126,51 +158,37 @@
                 </div>
 
                 <div class="main-panel">
-
-                    <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scrollbar-width: none; -ms-overflow-style: none;">
-                        <button onclick="filtrarMapa('farmacias'); activarFiltro(this);" class="filtro-btn" style="flex-shrink: 0; background: white; border: 1px solid #E2E8F0; padding: 8px 16px; border-radius: 20px; color: #1E293B; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.02); display: inline-flex; align-items: center; gap: 6px;"><img src="img/Farmacia.png" style="width: 18px; height: 18px; object-fit: contain;" alt="Farmacia"> Farmacias</button>
-                        <button onclick="filtrarMapa('ferreterias'); activarFiltro(this);" class="filtro-btn" style="flex-shrink: 0; background: white; border: 1px solid #E2E8F0; padding: 8px 16px; border-radius: 20px; color: #1E293B; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.02); display: inline-flex; align-items: center; gap: 6px;"><img src="img/Ferretería.png" style="width: 18px; height: 18px; object-fit: contain;" alt="Ferretería"> Ferreterías</button>
-                        <button onclick="filtrarMapa('almacenes'); activarFiltro(this);" class="filtro-btn" style="flex-shrink: 0; background: white; border: 1px solid #E2E8F0; padding: 8px 16px; border-radius: 20px; color: #1E293B; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.02); display: inline-flex; align-items: center; gap: 6px;"><img src="img/Almacen.png" style="width: 18px; height: 18px; object-fit: contain;" alt="Almacen"> Almacenes</button>
-                        <button onclick="filtrarMapa('tiendas'); activarFiltro(this);" class="filtro-btn" style="flex-shrink: 0; background: white; border: 1px solid #E2E8F0; padding: 8px 16px; border-radius: 20px; color: #1E293B; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.02); display: inline-flex; align-items: center; gap: 6px;"><img src="img/Tienda.png" style="width: 18px; height: 18px; object-fit: contain;" alt="Tienda"> Tiendas</button>
-                        <button onclick="filtrarMapa('petshops'); activarFiltro(this);" class="filtro-btn" style="flex-shrink: 0; background: white; border: 1px solid #E2E8F0; padding: 8px 16px; border-radius: 20px; color: #1E293B; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.02); display: inline-flex; align-items: center; gap: 6px;"><img src="img/Petshop.png" style="width: 18px; height: 18px; object-fit: contain;" alt="Petshop"> Petshops</button>
-                        <button onclick="filtrarMapa('puntos_verdes'); activarFiltro(this);" class="filtro-btn" style="flex-shrink: 0; background: white; border: 1px solid #E2E8F0; padding: 8px 16px; border-radius: 20px; color: #1E293B; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.02); display: inline-flex; align-items: center; gap: 6px;"><img src="img/Punto_Verde.png" style="width: 18px; height: 18px; object-fit: contain;" alt="Punto Verde"> Puntos Verdes</button>
-                    </div>
-
-                    <style>
-                        .filtro-btn.active {
-                            background: #2D8B71 !important;
-                            color: white !important;
-                            border-color: #2D8B71 !important;
-                        }
-                    </style>
-
-                    <script>
-                        function activarFiltro(btn) {
-                            document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
-                            btn.classList.add('active');
-                        }
-                    </script>
-
-                    <div class="map-slider-container" style="overflow: hidden; height: 350px; position: relative; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #E2E8F0;">
-                        <div class="map-slider-track" id="map-slider-track" style="display: flex; width: 200%; height: 100%; transition: transform 0.3s ease;">
-                            <div style="width: 50%; height: 100%; flex-shrink: 0; position: relative;">
-                                <div id="map-concepcion" style="width: 100%; height: 100%; z-index: 1;"></div>
-                            </div>
-                            <div style="width: 50%; height: 100%; flex-shrink: 0; position: relative;">
-                                <div id="map-gruas" style="width: 100%; height: 100%; z-index: 1;"></div>
-                            </div>
+                    <h2 class="section-title">¿Dónde quieres buscar?</h2>
+                    
+                    <div class="categories-slider">
+                        <div class="category-card" onclick="filtrarMapa('tiendas')">
+                            <img src="img/Tienda.png" alt="Tiendas" style="width: 56px; height: 56px; object-fit: contain; margin-bottom: 12px;">
+                            <span class="category-name">Tiendas</span>
+                        </div>
+                        <div class="category-card" onclick="filtrarMapa('ferreterias')">
+                            <img src="img/Ferretería.png" alt="Ferreterías" style="width: 56px; height: 56px; object-fit: contain; margin-bottom: 12px;">
+                            <span class="category-name">Ferreterías</span>
+                        </div>
+                        <div class="category-card" onclick="filtrarMapa('almacenes')">
+                            <img src="img/Almacen.png" alt="Almacenes" style="width: 56px; height: 56px; object-fit: contain; margin-bottom: 12px;">
+                            <span class="category-name">Almacenes</span>
+                        </div>
+                        <div class="category-card" onclick="filtrarMapa('puntos_verdes')">
+                            <img src="img/Punto_Verde.png" alt="Puntos Verdes" style="width: 56px; height: 56px; object-fit: contain; margin-bottom: 12px;">
+                            <span class="category-name">Puntos Verdes</span>
+                        </div>
+                        <div class="category-card" onclick="filtrarMapa('farmacias')">
+                            <img src="img/Farmacia.png" alt="Farmacias" style="width: 56px; height: 56px; object-fit: contain; margin-bottom: 12px;">
+                            <span class="category-name">Farmacias</span>
+                        </div>
+                        <div class="category-card" onclick="filtrarMapa('petshops')">
+                            <img src="img/Petshop.png" alt="Petshops" style="width: 56px; height: 56px; object-fit: contain; margin-bottom: 12px;">
+                            <span class="category-name">Petshops</span>
                         </div>
                     </div>
-                    
-                    <div style="display: flex; justify-content: center; background: white; padding: 4px; border-radius: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); gap: 4px; margin-top: 16px; width: max-content; margin-left: auto; margin-right: auto; border: 1px solid #E2E8F0;">
-                        <button onclick="slideMap(0)" id="dot-map-0" style="background: #2D8B71; color: white; border: none; padding: 10px 20px; border-radius: 20px; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(45, 139, 113, 0.3);">🏪 Empresas</button>
-                        <button onclick="slideMap(1)" id="dot-map-1" style="background: transparent; color: #64748B; border: none; padding: 10px 20px; border-radius: 20px; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 6px;">🛻 Asistencia Ruta</button>
-                    </div>
-                    
-                    <div id="container-desbloquear-mas" style="display: none; margin-top: 16px; text-align: center;">
-                        <button onclick="desbloquearTiendaAdicional()" style="background: #1E293B; color: white; border: none; padding: 12px 20px; border-radius: 12px; font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-                            Desbloquear 1 tienda más por $250
-                        </button>
+
+                    <div class="map-area" style="height: 350px;">
+                        <div id="map-concepcion" style="width: 100%; height: 100%; z-index: 1;"></div>
                     </div>
 
                     <div class="promo-card" onclick="alert('Verificador')">
@@ -199,6 +217,7 @@
                         
                         <div style="margin-top: 8px; display: inline-flex; background: #F1F5F9; border-radius: 20px; padding: 4px;">
                             <span style="font-size: 12px; font-weight: 600; padding: 4px 12px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); color: var(--color-primary); cursor: pointer;" onclick="cambiarRol('usuario')">Usuario</span>
+                            <span style="font-size: 12px; font-weight: 600; padding: 4px 12px; color: #64748B; cursor: pointer;" onclick="cambiarRol('verificador')">Verificador</span>
                             <span style="font-size: 12px; font-weight: 600; padding: 4px 12px; color: #64748B; cursor: pointer;" onclick="cambiarRol('empresa')">Empresa</span>
                         </div>
                     </div>
@@ -241,7 +260,14 @@
                             <span style="font-size: 11px; color: #64748B; margin-left: 28px; margin-top: 4px; font-weight: 400;">Planes: Individual, Familiar y Estudiante</span>
                         </button>
 
-
+                        <button class="map-btn profile-btn" onclick="document.getElementById('vista-perfil').style.display='none'; document.getElementById('vista-mis-reservas').style.display='block'; renderizarMisReservas();" style="display: flex; flex-direction: column; align-items: flex-start; padding: 12px 20px;">
+                            <div style="display: flex; align-items: center; width: 100%;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2D8B71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                                <span style="font-weight: 600;">Mis Reservas</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: auto;"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            </div>
+                            <span style="font-size: 11px; color: #64748B; margin-left: 28px; margin-top: 4px; font-weight: 400;">Historial y comunicación con locales</span>
+                        </button>
 
                         <button class="map-btn profile-btn" onclick="document.getElementById('vista-perfil').style.display='none'; document.getElementById('vista-invitaciones').style.display='block';">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2D8B71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
@@ -281,254 +307,6 @@
                 </div>
             </div>
 
-            <!-- VISTA EMPRESA MENU -->
-            <div id="vista-empresa-menu" style="display: none;">
-                <div class="header">
-                    <div class="check-badge" style="background-color: #94A3B8;">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                    </div>
-                    <h1>Mi Perfil</h1>
-                </div>
-
-                <div class="main-panel">
-                    <div class="profile-header-info">
-                        <div class="profile-avatar">
-                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                        </div>
-                        <h2 style="font-size: 18px; color: #1E293B; font-weight: 700;">Área de Empresa</h2>
-                        
-                        <div style="margin-top: 8px; display: inline-flex; background: #F1F5F9; border-radius: 20px; padding: 4px;">
-                            <span style="font-size: 12px; font-weight: 600; padding: 4px 12px; color: #64748B; cursor: pointer;" onclick="cambiarRol('usuario')">Usuario</span>
-                            <span style="font-size: 12px; font-weight: 600; padding: 4px 12px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); color: var(--color-primary); cursor: pointer;" onclick="cambiarRol('empresa')">Empresa</span>
-                        </div>
-                    </div>
-
-                    <h2 class="section-title" style="text-align: left; margin-bottom: 16px; font-size: 14px;">Selecciona tu rol de Empresa</h2>
-
-                    <div style="display: flex; flex-direction: column; gap: 12px;">
-                        <div onclick="mostrarRegistro('verificador')" style="cursor: pointer; background: white; border: 1px solid #E2E8F0; border-radius: 16px; padding: 16px; display: flex; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
-                            <div style="width: 48px; height: 48px; background: #F1FDFB; border-radius: 12px; display: flex; justify-content: center; align-items: center; margin-right: 16px; flex-shrink: 0;">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2D8B71" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                            </div>
-                            <div>
-                                <h3 style="font-size: 15px; font-weight: 700; color: #1E293B; margin-bottom: 4px;">Verificador</h3>
-                                <p style="font-size: 12px; color: #64748B; margin: 0;">Gana puntos verificando stock en tiendas de tu zona.</p>
-                            </div>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" style="margin-left: auto;"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                        </div>
-
-                        <div onclick="mostrarRegistro('comercio')" style="cursor: pointer; background: white; border: 1px solid #E2E8F0; border-radius: 16px; padding: 16px; display: flex; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
-                            <div style="width: 48px; height: 48px; background: #F8FAFC; border-radius: 12px; display: flex; justify-content: center; align-items: center; margin-right: 16px; flex-shrink: 0;">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-                            </div>
-                            <div>
-                                <h3 style="font-size: 15px; font-weight: 700; color: #1E293B; margin-bottom: 4px;">Empresa</h3>
-                                <p style="font-size: 12px; color: #64748B; margin: 0;">Gestiona tu inventario local, alertas y promociones.</p>
-                            </div>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" style="margin-left: auto;"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                        </div>
-
-                        <div onclick="mostrarRegistro('vulcanizacion')" style="cursor: pointer; background: white; border: 1px solid #E2E8F0; border-radius: 16px; padding: 16px; display: flex; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
-                            <div style="width: 48px; height: 48px; background: #FFFBEB; border-radius: 12px; display: flex; justify-content: center; align-items: center; margin-right: 16px; flex-shrink: 0;">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
-                            </div>
-                            <div>
-                                <h3 style="font-size: 15px; font-weight: 700; color: #1E293B; margin-bottom: 4px;">Vulcanización</h3>
-                                <p style="font-size: 12px; color: #64748B; margin: 0;">Ofrece servicios de reparación de neumáticos.</p>
-                            </div>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" style="margin-left: auto;"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                        </div>
-
-                        <div onclick="mostrarRegistro('gruas')" style="cursor: pointer; background: white; border: 1px solid #E2E8F0; border-radius: 16px; padding: 16px; display: flex; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
-                            <div style="width: 48px; height: 48px; background: #FFFBEB; border-radius: 12px; display: flex; justify-content: center; align-items: center; margin-right: 16px; flex-shrink: 0;">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
-                            </div>
-                            <div>
-                                <h3 style="font-size: 15px; font-weight: 700; color: #1E293B; margin-bottom: 4px;">Grúas</h3>
-                                <p style="font-size: 12px; color: #64748B; margin: 0;">Ofrece asistencia en ruta y remolque para vehículos.</p>
-                            </div>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" style="margin-left: auto;"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- REGISTRO EMPRESA -->
-            <div id="vista-registro-comercio" style="display: none;">
-                <div class="header" style="padding-top: 24px;">
-                    <button onclick="document.getElementById('vista-registro-comercio').style.display='none'; document.getElementById('vista-empresa-menu').style.display='block';" style="background: none; border: none; color: #1E293B; cursor: pointer; display: flex; align-items: center; padding: 8px;">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                    </button>
-                    <h1 style="margin-left: 8px; font-size: 20px;">Registro Empresa</h1>
-                </div>
-                <div class="main-panel" style="background-color: #F8FAFC; padding-top: 15px;">
-                    <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 20px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Nombre de la empresa</label>
-                        <input type="text" placeholder="Ej: Ferretería San Juan" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box;">
-                        
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">RUT de la empresa</label>
-                        <input type="text" placeholder="Ej: 76.543.210-K" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box;">
-
-                        
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Nombre del propietario</label>
-                        <input type="text" placeholder="Ej: Juan Pérez" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box;">
-
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">RUT</label>
-                        <input type="text" placeholder="Ej: 12.345.678-9" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box;">
-                        
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Número de teléfono</label>
-                        <input type="tel" placeholder="Ej: +56 9 1234 5678" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box;">
-                        
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Ubicación de la tienda</label>
-                        <input type="text" placeholder="Ej: Av. Los Carrera 123, Concepción" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 24px; background-color: #F8FAFC; box-sizing: border-box;">
-
-                        <button onclick="completarRegistro('comercio')" style="background: #2D8B71; color: white; border: none; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 14px; width: 100%; cursor: pointer;">Registrar Empresa</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- REGISTRO VERIFICADOR -->
-            <div id="vista-registro-verificador" style="display: none;">
-                <div class="header" style="padding-top: 24px;">
-                    <button onclick="document.getElementById('vista-registro-verificador').style.display='none'; document.getElementById('vista-empresa-menu').style.display='block';" style="background: none; border: none; color: #1E293B; cursor: pointer; display: flex; align-items: center; padding: 8px;">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                    </button>
-                    <h1 style="margin-left: 8px; font-size: 20px;">Registro Verificador</h1>
-                </div>
-                <div class="main-panel" style="background-color: #F8FAFC; padding-top: 15px;">
-                    <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 20px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Nombre Completo</label>
-                        <input type="text" placeholder="Ej: Juan Pérez" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box;">
-
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">RUT</label>
-                        <input type="text" placeholder="Ej: 12.345.678-9" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box;">
-                        
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Teléfono</label>
-                        <input type="tel" placeholder="Ej: +56 9 1234 5678" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box;">
-
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Banco</label>
-                        <select style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box; -webkit-appearance: none; appearance: none;">
-                            <option value="" disabled selected>Selecciona tu banco</option>
-                            <option value="banco_estado">BancoEstado</option>
-                            <option value="banco_chile">Banco de Chile</option>
-                            <option value="banco_santander">Banco Santander</option>
-                            <option value="bci">BCI</option>
-                            <option value="scotiabank">Scotiabank</option>
-                            <option value="itau">Itaú</option>
-                            <option value="banco_falabella">Banco Falabella</option>
-                            <option value="banco_ripley">Banco Ripley</option>
-                            <option value="banco_security">Banco Security</option>
-                            <option value="banco_consorcio">Banco Consorcio</option>
-                            <option value="banco_internacional">Banco Internacional</option>
-                            <option value="banco_bice">Banco BICE</option>
-                            <option value="tenpo">Tenpo</option>
-                            <option value="mach">MACH</option>
-                        </select>
-
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Tipo de cuenta</label>
-                        <select style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box; -webkit-appearance: none; appearance: none;">
-                            <option value="" disabled selected>Selecciona tipo de cuenta</option>
-                            <option value="cuenta_rut">Cuenta RUT</option>
-                            <option value="cuenta_corriente">Cuenta Corriente</option>
-                            <option value="cuenta_vista">Cuenta Vista / Chequera Electrónica</option>
-                            <option value="cuenta_ahorro">Cuenta de Ahorro</option>
-                        </select>
-
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Número de cuenta</label>
-                        <input type="text" placeholder="Ej: 123456789" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 24px; background-color: #F8FAFC; box-sizing: border-box;">
-
-                        <button onclick="completarRegistro('verificador')" style="background: #2D8B71; color: white; border: none; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 14px; width: 100%; cursor: pointer;">Registrar Verificador</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- REGISTRO VULCANIZACION -->
-            <div id="vista-registro-vulcanizacion" style="display: none;">
-                <div class="header" style="padding-top: 24px;">
-                    <button onclick="document.getElementById('vista-registro-vulcanizacion').style.display='none'; document.getElementById('vista-empresa-menu').style.display='block';" style="background: none; border: none; color: #1E293B; cursor: pointer; display: flex; align-items: center; padding: 8px;">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                    </button>
-                    <h1 style="margin-left: 8px; font-size: 20px;">Registro Vulcanización</h1>
-                </div>
-                <div class="main-panel" style="background-color: #F8FAFC; padding-top: 15px;">
-                    <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 20px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Nombre de la empresa</label>
-                        <input type="text" placeholder="Ej: Vulcanización Rápida" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box;">
-                        
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Nombre del propietario</label>
-                        <input type="text" placeholder="Ej: Mario Gómez" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box;">
-
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">RUT</label>
-                        <input type="text" placeholder="Ej: 12.345.678-9" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box;">
-                        
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Número de teléfono</label>
-                        <input type="tel" placeholder="Ej: +56 9 1234 5678" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box;">
-                        
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Ubicación de la tienda</label>
-                        <input type="text" placeholder="Ej: Av. Los Carrera 456, Concepción" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 24px; background-color: #F8FAFC; box-sizing: border-box;">
-
-                        <button onclick="completarRegistro('vulcanizacion')" style="background: #2D8B71; color: white; border: none; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 14px; width: 100%; cursor: pointer;">Registrar Vulcanización</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- REGISTRO GRUAS -->
-            <div id="vista-registro-gruas" style="display: none;">
-                <div class="header" style="padding-top: 24px;">
-                    <button onclick="document.getElementById('vista-registro-gruas').style.display='none'; document.getElementById('vista-empresa-menu').style.display='block';" style="background: none; border: none; color: #1E293B; cursor: pointer; display: flex; align-items: center; padding: 8px;">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                    </button>
-                    <h1 style="margin-left: 8px; font-size: 20px;">Registro Grúas</h1>
-                </div>
-                <div class="main-panel" style="background-color: #F8FAFC; padding-top: 15px;">
-                    <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 20px; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.02);">
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Nombre de la empresa</label>
-                        <input type="text" placeholder="Ej: Grúas San Juan" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box;">
-                        
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Nombre del conductor</label>
-                        <input type="text" placeholder="Ej: Luis Martínez" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box;">
-
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">RUT del conductor</label>
-                        <input type="text" placeholder="Ej: 12.345.678-9" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box;">
-                        
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Teléfono del conductor</label>
-                        <input type="tel" placeholder="Ej: +56 9 1234 5678" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box;">
-
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Foto de la Licencia de Conducir</label>
-                        <div style="width: 100%; padding: 12px; border-radius: 12px; border: 1px dashed #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box; display: flex; justify-content: center; align-items: center; cursor: pointer;">
-                            <input type="file" style="display: none;" id="licencia-gruas">
-                            <label for="licencia-gruas" style="color: #2D8B71; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px;">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                                Subir Foto
-                            </label>
-                        </div>
-                        
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Foto de los papeles actualizados de la grúa</label>
-                        <div style="width: 100%; padding: 12px; border-radius: 12px; border: 1px dashed #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box; display: flex; justify-content: center; align-items: center; cursor: pointer;">
-                            <input type="file" style="display: none;" id="papeles-gruas">
-                            <label for="papeles-gruas" style="color: #2D8B71; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px;">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                                Subir Foto
-                            </label>
-                        </div>
-
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Hoja de vida del conductor</label>
-                        <div style="width: 100%; padding: 12px; border-radius: 12px; border: 1px dashed #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box; display: flex; justify-content: center; align-items: center; cursor: pointer;">
-                            <input type="file" style="display: none;" id="hoja-vida-conductor">
-                            <label for="hoja-vida-conductor" style="color: #2D8B71; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px;">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                                Subir Documento/Foto
-                            </label>
-                        </div>
-                        
-                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Ubicación de la empresa</label>
-                        <input type="text" placeholder="Ej: Av. Los Carrera 789, Concepción" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 24px; background-color: #F8FAFC; box-sizing: border-box;">
-
-                        <button onclick="completarRegistro('gruas')" style="background: #2D8B71; color: white; border: none; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 14px; width: 100%; cursor: pointer;">Registrar Grúas</button>
-                    </div>
-                </div>
-            </div>
-
             <!-- VISTA VERIFICADOR -->
             <div id="vista-verificador" style="display: none;">
                 <div class="header">
@@ -547,7 +325,8 @@
                         
                         <div style="margin-top: 8px; display: inline-flex; background: #F1F5F9; border-radius: 20px; padding: 4px;">
                             <span style="font-size: 12px; font-weight: 600; padding: 4px 12px; color: #64748B; cursor: pointer;" onclick="cambiarRol('usuario')">Usuario</span>
-                            <span style="font-size: 12px; font-weight: 600; padding: 4px 12px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); color: var(--color-primary); cursor: pointer;" onclick="cambiarRol('empresa')">Empresa</span>
+                            <span style="font-size: 12px; font-weight: 600; padding: 4px 12px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); color: var(--color-primary); cursor: pointer;" onclick="cambiarRol('verificador')">Verificador</span>
+                            <span style="font-size: 12px; font-weight: 600; padding: 4px 12px; color: #64748B; cursor: pointer;" onclick="cambiarRol('empresa')">Empresa</span>
                         </div>
                     </div>
 
@@ -602,6 +381,7 @@
                         
                         <div style="margin-top: 8px; display: inline-flex; background: #F1F5F9; border-radius: 20px; padding: 4px;">
                             <span style="font-size: 12px; font-weight: 600; padding: 4px 12px; color: #64748B; cursor: pointer;" onclick="cambiarRol('usuario')">Usuario</span>
+                            <span style="font-size: 12px; font-weight: 600; padding: 4px 12px; color: #64748B; cursor: pointer;" onclick="cambiarRol('verificador')">Verificador</span>
                             <span style="font-size: 12px; font-weight: 600; padding: 4px 12px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); color: var(--color-primary); cursor: pointer;" onclick="cambiarRol('empresa')">Empresa</span>
                         </div>
                     </div>
@@ -651,69 +431,6 @@
                             </div>
                         </div>
                         <button style="background: var(--color-primary); color: white; border: none; border-radius: 8px; padding: 6px 12px; font-size: 11px; font-weight: 600; cursor: pointer;">Renovar</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- VISTA GRUAS -->
-            <div id="vista-gruas" style="display: none;">
-                <div class="header">
-                    <div class="check-badge" style="background-color: #F59E0B;">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
-                    </div>
-                    <h1>Mi Perfil</h1>
-                </div>
-
-                <div class="main-panel">
-                    <div class="profile-header-info">
-                        <div class="profile-avatar">
-                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                        </div>
-                        <h2 style="font-size: 18px; color: #1E293B; font-weight: 700;">Grúas San Juan</h2>
-                        
-                        <div style="margin-top: 8px; display: inline-flex; background: #F1F5F9; border-radius: 20px; padding: 4px;">
-                            <span style="font-size: 12px; font-weight: 600; padding: 4px 12px; color: #64748B; cursor: pointer;" onclick="cambiarRol('usuario')">Usuario</span>
-                            <span style="font-size: 12px; font-weight: 600; padding: 4px 12px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); color: var(--color-primary); cursor: pointer;" onclick="cambiarRol('empresa')">Empresa</span>
-                        </div>
-                    </div>
-
-                    <div style="background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 16px; padding: 16px; margin-bottom: 24px; display: flex; align-items: flex-start; gap: 12px;">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-                        <div>
-                            <h3 style="font-size: 14px; font-weight: 700; color: #B45309; margin-bottom: 4px;">Modo En Línea</h3>
-                            <p style="font-size: 12px; color: #92400E; line-height: 1.4;">Asegúrate de estar en línea para recibir solicitudes de asistencia en ruta de usuarios cercanos.</p>
-                        </div>
-                    </div>
-
-                    <h2 class="section-title" style="text-align: left; margin-bottom: 12px; font-size: 14px;">Estado de Servicio</h2>
-                    
-                    <button class="map-btn profile-btn" style="display: flex; justify-content: space-between; align-items: center; border-color: #F59E0B; border-width: 2px;">
-                        <div style="display: flex; align-items: center;">
-                            <div style="background: #FFFBEB; color: #F59E0B; width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
-                            </div>
-                            <div style="display: flex; flex-direction: column; align-items: flex-start;">
-                                <span style="font-weight: 600; font-size: 14px; color: #1E293B;">Conectarse ahora</span>
-                                <span style="font-size: 11px; color: #64748B;">Activar GPS y estar visible</span>
-                            </div>
-                        </div>
-                        <div style="width: 44px; height: 24px; background: #E2E8F0; border-radius: 12px; position: relative;">
-                            <div style="width: 20px; height: 20px; background: white; border-radius: 50%; position: absolute; top: 2px; left: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.1);"></div>
-                        </div>
-                    </button>
-                    
-                    <h2 class="section-title" style="text-align: left; margin-top: 24px; margin-bottom: 12px; font-size: 14px;">Solicitudes Recientes</h2>
-                    
-                    <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 16px; padding: 16px; margin-bottom: 12px; display: flex; flex-direction: column;">
-                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
-                            <div style="display: flex; align-items: center; gap: 8px;">
-                                <div style="width: 8px; height: 8px; background: #10B981; border-radius: 50%;"></div>
-                                <span style="font-size: 13px; font-weight: 600; color: #1E293B;">Completada</span>
-                            </div>
-                            <span style="font-size: 13px; font-weight: 700; color: #1E293B;">$35.000</span>
-                        </div>
-                        <span style="font-size: 13px; font-weight: 600; color: #1E293B; display: block; margin-bottom: 4px;">Remolque 12km</span>
-                        <span style="font-size: 11px; color: #64748B;">Hace 1 día - Cliente: Felipe Rubilar</span>
                     </div>
                 </div>
             </div>
@@ -833,7 +550,7 @@
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                             Añadir Fondos
                         </button>
-                        <p style="font-size: 11px; color: #64748B; text-align: center; margin-top: 12px;">Usa tu saldo para verificaciones rápidas ($500)</p>
+                        <p style="font-size: 11px; color: #64748B; text-align: center; margin-top: 12px;">Usa tu saldo para verificaciones rápidas ($400)</p>
                     </div>
 
                     <h3 style="font-size: 14px; color: #64748B; font-weight: 600; margin-bottom: 12px;">Métodos Guardados</h3>
@@ -874,15 +591,6 @@
                 <div class="main-panel" style="background-color: #F8FAFC; padding-top: 15px;">
                     <p style="font-size: 13px; color: #64748B; margin-bottom: 20px; padding: 0 10px;">Comunícate directamente con los negocios para confirmar detalles de tu verificación.</p>
                     
-                    <div style="margin-bottom: 16px; padding: 0 10px;">
-                        <div style="position: relative;">
-                            <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94A3B8;">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                            </span>
-                            <input type="text" id="buscador-chats" placeholder="Buscar proveedor..." oninput="filtrarChats(this.value)" style="width: 100%; padding: 12px 12px 12px 38px; border-radius: 12px; border: 1px solid #E2E8F0; font-family: inherit; font-size: 14px; background-color: #FFFFFF; box-sizing: border-box; outline: none; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
-                        </div>
-                    </div>
-
                     <div id="chats-container">
                         <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 16px; margin-bottom: 12px; display: flex; gap: 12px; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.02);" onclick="alert('Abriendo chat con Ferretería El Maestro...')">
                         <div style="width: 48px; height: 48px; background-color: #E2F0ED; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #2D8B71; flex-shrink: 0;">
@@ -939,7 +647,7 @@
                             <option>Información de stock incorrecta</option>
                             <option>El negocio estaba cerrado</option>
                             <option>Felicitación / Sugerencia de mejora</option>
-                            <option>Problema con el cobro ($500)</option>
+                            <option>Problema con el cobro ($400)</option>
                         </select>
 
                         <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Cuéntanos más detalles</label>
@@ -952,7 +660,20 @@
                 </div>
             </div>
 
-
+            <div id="vista-mis-reservas" style="display: none;">
+                <div class="header" style="padding-top: 24px;">
+                    <button onclick="document.getElementById('vista-mis-reservas').style.display='none'; document.getElementById('vista-perfil').style.display='block';" style="background: none; border: none; color: #1E293B; cursor: pointer; display: flex; align-items: center; padding: 8px;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    </button>
+                    <h1 style="margin-left: 8px; font-size: 20px;">Mis Reservas</h1>
+                </div>
+                <div class="main-panel" style="background-color: #F8FAFC; padding-top: 15px;">
+                    <p style="font-size: 13px; color: #64748B; margin-bottom: 20px; padding: 0 10px;">Gestiona los productos que has apartado y ponte en contacto con el proveedor.</p>
+                    <div id="lista-mis-reservas" style="display: flex; flex-direction: column; gap: 12px;">
+                        <!-- JS fills this -->
+                    </div>
+                </div>
+            </div>
 
         </div> <nav class="bottom-nav" id="bottom-nav" style="display: none;">
             <div class="nav-item active" onclick="setActive(this, 'vista-inicio')">
@@ -978,181 +699,6 @@
     </div>
     
     <!-- Modal de Stock -->
-    <!-- Modal Pago Búsqueda -->
-    <div id="modal-pago-busqueda" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: flex-end;">
-        <div style="background: white; width: 100%; border-radius: 24px 24px 0 0; padding: 24px; max-height: 80vh; display: flex; flex-direction: column;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                <h3 style="font-size: 20px; font-weight: 700; color: #1E293B; margin: 0;">Desbloquear Resultados</h3>
-                <button onclick="cerrarPagoBusqueda()" style="background: none; border: none; font-size: 24px; color: #94A3B8; cursor: pointer; padding: 0;">&times;</button>
-            </div>
-            
-            <div style="flex: 1; display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px;">
-                <p id="pago-busqueda-desc" style="font-size: 15px; color: #475569; line-height: 1.5; margin: 0;">
-                    <!-- JS fills this -->
-                </p>
-                <div style="background: #F1FDFB; border: 1px solid #2D8B71; border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center;">
-                    <div style="width: 40px; height: 40px; background: #2D8B71; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; flex-shrink: 0;">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-                    </div>
-                    <div>
-                        <p style="font-size: 13px; color: #1E293B; margin: 0 0 4px 0; font-weight: 600;">Costo del servicio</p>
-                        <p style="font-size: 18px; color: #2D8B71; margin: 0; font-weight: 800;">$500</p>
-                    </div>
-                </div>
-            </div>
-            
-            <button id="btn-pagar-busqueda" style="background: #2D8B71; color: white; border: none; padding: 16px; border-radius: 16px; font-weight: 700; font-size: 16px; cursor: pointer; box-shadow: 0 4px 6px rgba(45,139,113,0.3); width: 100%;">
-                Pagar $500
-        </div>
-    </div>
-    
-    <!-- Modal Vulca Offline -->
-    <div id="modal-vulca-offline" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; padding: 24px;">
-        <div style="background: white; width: 100%; max-width: 400px; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; align-items: center; text-align: center;">
-            <div style="width: 64px; height: 64px; background: #FFFBEB; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #F59E0B; margin-bottom: 16px;">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-            </div>
-            <h3 style="font-size: 20px; font-weight: 700; color: #1E293B; margin: 0 0 8px 0;">Esperando Confirmación</h3>
-            <p style="font-size: 14px; color: #64748B; margin: 0 0 24px 0; line-height: 1.5;">
-                Hemos enviado tu solicitud. Te notificaremos cuando el servicio de vulcanización se conecte y acepte tu requerimiento.
-            </p>
-            <button onclick="cerrarModalVulcaOffline()" style="background: #F1F5F9; color: #1E293B; border: none; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 14px; width: 100%; cursor: pointer;">
-                Entendido
-            </button>
-        </div>
-    </div>
-
-    <!-- Modal Vulca Online -->
-    <div id="modal-vulca-online" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: flex-end;">
-        <div style="background: white; width: 100%; border-radius: 24px 24px 0 0; padding: 24px; max-height: 90vh; display: flex; flex-direction: column;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                <h3 style="font-size: 20px; font-weight: 700; color: #1E293B; margin: 0;">Solicitud Enviada</h3>
-                <button onclick="cerrarModalVulcaOnline()" style="background: none; border: none; font-size: 24px; color: #94A3B8; cursor: pointer; padding: 0;">&times;</button>
-            </div>
-            
-            <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 16px; padding: 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 16px;">
-                <div style="width: 56px; height: 56px; background: #E2F0ED; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #2D8B71;">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                </div>
-                <div style="flex: 1;">
-                    <h4 id="vulca-tecnico-nombre" style="font-size: 16px; font-weight: 700; color: #1E293B; margin: 0 0 4px 0;">Nombre Técnico</h4>
-                    <p style="font-size: 13px; color: #64748B; margin: 0; display: flex; align-items: center; gap: 4px;">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                        <span id="vulca-tecnico-telefono">+56 9 XXXX XXXX</span>
-                    </p>
-                </div>
-            </div>
-
-            <div style="flex: 1; min-height: 200px; max-height: 300px; overflow-y: auto; background: #F1F5F9; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; margin-bottom: 16px;" id="chat-messages-vulca">
-                <div style="background: white; border: 1px solid #E2E8F0; padding: 8px 12px; border-radius: 12px 12px 12px 0; margin-bottom: 8px; align-self: flex-start; max-width: 80%; font-size: 13px; color: #1E293B;">
-                    Hola, he recibido tu solicitud. Voy en camino.
-                </div>
-            </div>
-
-            <div style="display: flex; gap: 8px;">
-                <input type="text" id="input-chat-vulca" placeholder="Escribe un mensaje..." style="flex: 1; padding: 12px 16px; border-radius: 12px; border: 1px solid #E2E8F0; font-size: 14px; outline: none;">
-                <button onclick="enviarMensajeVulca()" style="background: #2D8B71; color: white; border: none; width: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer;">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-                </button>
-            </div>
-        </div>
-    </div>
-    
-    <div id="modal-pago-gruas" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: flex-end;">
-        <div style="background: white; width: 100%; border-radius: 24px 24px 0 0; padding: 24px; max-height: 80vh; display: flex; flex-direction: column;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                <h3 style="font-size: 20px; font-weight: 700; color: #1E293B; margin: 0;">Desbloquear Asistencia en Ruta</h3>
-                <button onclick="cerrarPagoGruas()" style="background: none; border: none; font-size: 24px; color: #94A3B8; cursor: pointer; padding: 0;">&times;</button>
-            </div>
-            
-            <div style="flex: 1; display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px;">
-                <p style="font-size: 15px; color: #475569; line-height: 1.5; margin: 0;">
-                    Paga $500 para desbloquear la visibilidad de todas las grúas y servicios de vulcanización en tiempo real.
-                </p>
-                <div style="background: #F1FDFB; border: 1px solid #2D8B71; border-radius: 12px; padding: 16px; display: flex; gap: 12px; align-items: center;">
-                    <div style="width: 40px; height: 40px; background: #2D8B71; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; flex-shrink: 0;">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-                    </div>
-                    <div>
-                        <p style="font-size: 13px; color: #1E293B; margin: 0 0 4px 0; font-weight: 600;">Costo del servicio</p>
-                        <p style="font-size: 18px; color: #2D8B71; margin: 0; font-weight: 800;">$500</p>
-                    </div>
-                </div>
-            </div>
-            
-            <button id="btn-pagar-gruas" style="background: #2D8B71; color: white; border: none; padding: 16px; border-radius: 16px; font-weight: 700; font-size: 16px; cursor: pointer; box-shadow: 0 4px 6px rgba(45,139,113,0.3); width: 100%;">
-                Pagar $500
-            </button>
-        </div>
-    </div>
-    
-    <!-- Modal Grúa Offline -->
-    <div id="modal-grua-offline" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; padding: 24px;">
-        <div style="background: white; width: 100%; max-width: 400px; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; align-items: center; text-align: center;">
-            <div style="width: 64px; height: 64px; background: #FFFBEB; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #F59E0B; margin-bottom: 16px;">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-            </div>
-            <h3 style="font-size: 20px; font-weight: 700; color: #1E293B; margin: 0 0 8px 0;">Esperando Confirmación</h3>
-            <p style="font-size: 14px; color: #64748B; margin: 0 0 24px 0; line-height: 1.5;">
-                Hemos enviado tu solicitud. Te notificaremos cuando la grúa se conecte y acepte tu viaje.
-            </p>
-            <button onclick="cerrarModalGruaOffline()" style="background: #F1F5F9; color: #1E293B; border: none; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 14px; width: 100%; cursor: pointer;">
-                Entendido
-            </button>
-        </div>
-    </div>
-
-    <!-- Modal Grúa Online -->
-    <div id="modal-grua-online" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: flex-end;">
-        <div style="background: white; width: 100%; border-radius: 24px 24px 0 0; padding: 24px; max-height: 90vh; display: flex; flex-direction: column;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                <h3 style="font-size: 20px; font-weight: 700; color: #1E293B; margin: 0;">Solicitud Enviada</h3>
-                <button onclick="cerrarModalGruaOnline()" style="background: none; border: none; font-size: 24px; color: #94A3B8; cursor: pointer; padding: 0;">&times;</button>
-            </div>
-            
-            <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 16px; padding: 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 16px;">
-                <div style="width: 56px; height: 56px; background: #E2F0ED; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #2D8B71;">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                </div>
-                <div style="flex: 1;">
-                    <h4 id="grua-conductor-nombre" style="font-size: 16px; font-weight: 700; color: #1E293B; margin: 0 0 4px 0;">Nombre Conductor</h4>
-                    <p style="font-size: 13px; color: #64748B; margin: 0; display: flex; align-items: center; gap: 4px;">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                        <span id="grua-conductor-telefono">+56 9 XXXX XXXX</span>
-                    </p>
-                </div>
-            </div>
-
-            <div style="flex: 1; min-height: 200px; max-height: 300px; overflow-y: auto; background: #F1F5F9; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; margin-bottom: 16px;" id="chat-messages-grua">
-                <div style="background: white; border: 1px solid #E2E8F0; padding: 8px 12px; border-radius: 12px 12px 12px 0; margin-bottom: 8px; align-self: flex-start; max-width: 80%; font-size: 13px; color: #1E293B;">
-                    Hola, he recibido tu solicitud. Voy en camino.
-                </div>
-            </div>
-
-            <div style="display: flex; gap: 8px;">
-                <input type="text" id="input-chat-grua" placeholder="Escribe un mensaje..." style="flex: 1; padding: 12px 16px; border-radius: 12px; border: 1px solid #E2E8F0; font-size: 14px; outline: none;">
-                <button onclick="enviarMensajeGrua()" style="background: #2D8B71; color: white; border: none; width: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer;">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-                </button>
-            </div>
-        </div>
-    </div>
-    
-    <div id="modal-pago-stock" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; padding: 24px;">
-        <div style="background: white; width: 100%; max-width: 320px; border-radius: 24px; padding: 24px; text-align: center; animation: popIn 0.3s ease-out; position: relative;">
-            <button onclick="cerrarPagoStock()" style="position: absolute; top: 16px; right: 16px; background: #F1F5F9; border: none; width: 32px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #64748B;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </button>
-            <div style="width: 64px; height: 64px; background: #F1FDFB; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2D8B71" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
-            </div>
-            <h3 style="font-size: 18px; font-weight: 700; color: #1E293B; margin-bottom: 8px;">Desbloquear Visualización</h3>
-            <p id="pago-stock-desc" style="font-size: 14px; color: #64748B; margin-bottom: 24px; line-height: 1.5;">Paga $500 para visualizar el stock de esta tienda y desbloquear 3 tiendas más de tu elección.</p>
-            <button id="btn-pagar-stock" style="width: 100%; background: #2D8B71; color: white; border: none; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 15px; cursor: pointer; margin-bottom: 12px; box-shadow: 0 4px 6px rgba(45, 139, 113, 0.2);">Pagar $500</button>
-            <p style="font-size: 12px; color: #94A3B8; margin: 0;">Transacción segura</p>
-        </div>
-    </div>
-
     <div id="modal-stock" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: flex-end;">
         <div style="background: white; width: 100%; max-width: 480px; max-height: 80vh; border-radius: 24px 24px 0 0; padding: 24px; display: flex; flex-direction: column; animation: slideUp 0.3s ease-out;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
@@ -1167,7 +713,31 @@
         </div>
     </div>
 
-
+    <!-- Modal de Reserva -->
+    <div id="modal-reserva" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1010; justify-content: center; align-items: center; padding: 20px;">
+        <div style="background: white; width: 100%; max-width: 400px; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; box-shadow: 0 10px 25px rgba(0,0,0,0.1); animation: fadeIn 0.2s ease-out;">
+            <h3 style="font-size: 18px; font-weight: 700; color: #1E293B; margin: 0 0 16px 0; text-align: center;">Reservar Producto</h3>
+            <p id="reserva-desc" style="font-size: 14px; color: #64748B; margin-bottom: 16px; text-align: center; line-height: 1.5;">¿Deseas reservar este producto?</p>
+            
+            <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 24px;">
+                <button onclick="document.getElementById('input-cantidad').value = Math.max(1, parseInt(document.getElementById('input-cantidad').value) - 1); actualizarPrecioReserva();" style="background: #F1F5F9; border: none; width: 36px; height: 36px; border-radius: 8px; font-size: 18px; font-weight: bold; color: #1E293B; cursor: pointer;">-</button>
+                <input type="number" id="input-cantidad" value="1" min="1" oninput="actualizarPrecioReserva();" style="width: 60px; text-align: center; font-size: 16px; font-weight: 600; border: 1px solid #E2E8F0; border-radius: 8px; padding: 8px; outline: none; -moz-appearance: textfield;">
+                <button onclick="document.getElementById('input-cantidad').value = parseInt(document.getElementById('input-cantidad').value) + 1; actualizarPrecioReserva();" style="background: #F1F5F9; border: none; width: 36px; height: 36px; border-radius: 8px; font-size: 18px; font-weight: bold; color: #1E293B; cursor: pointer;">+</button>
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <button id="btn-reserva-saldo" onclick="confirmarReserva('saldo')" style="background: #2D8B71; color: white; border: none; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 14px; cursor: pointer;">
+                    Pagar $400 con Saldo
+                </button>
+                <button id="btn-reserva-suscripcion" onclick="confirmarReserva('suscripcion')" style="background: #439B8F; color: white; border: none; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 14px; cursor: pointer;">
+                    Usar Suscripción (1 uso)
+                </button>
+                <button onclick="cerrarReserva()" style="background: #F1F5F9; color: #64748B; border: none; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 14px; cursor: pointer; margin-top: 8px;">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script src="data.js"></script>

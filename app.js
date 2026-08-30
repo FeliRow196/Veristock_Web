@@ -1,8 +1,6 @@
 let rolActual = 'usuario';
 let miMapa = null;
 let markersLayer = null;
-let mapaGruas = null;
-let markersGruasLayer = null;
 
 // Nuevas variables de estado para reservas
 let saldoUsuario = 4500;
@@ -10,14 +8,6 @@ let tieneSuscripcion = true;
 let usosSuscripcion = 3;
 let reservaActual = null;
 let misReservas = [];
-let gruasDesbloqueadas = true;
-
-// Estado para desbloqueos de stock
-let desbloqueosRestantes = 0;
-let tiendaAfectadaTemporal = -1;
-
-// Lista para accesos rapidos en Inicio
-let asistenciasSolicitadasLista = [];
 
 function actualizarSaldoUI() {
     const texts = [document.getElementById('saldo-text'), document.getElementById('perfil-saldo-text')];
@@ -57,7 +47,7 @@ function crearMarcador(loc, originalIndex) {
     popupContent += `<span style="color:#439B8F; font-weight:600; font-size:11px; display:block; margin-top:2px;">Últ. act: ${loc.lastUpdate}</span>`;
     
     if (loc.type !== 'puntos_verdes') {
-        popupContent += `<button onclick="intentarVerStock(${originalIndex})" style="margin-top:10px; background: #2D8B71; color: white; border: none; padding: 6px 14px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; box-shadow: 0 2px 4px rgba(45,139,113,0.3); width: 100%;">Visualizar Stock</button>`;
+        popupContent += `<button onclick="abrirStock(${originalIndex})" style="margin-top:10px; background: #2D8B71; color: white; border: none; padding: 6px 14px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; box-shadow: 0 2px 4px rgba(45,139,113,0.3); width: 100%;">Ver Stock</button>`;
     }
     
     popupContent += `</div>`;
@@ -93,93 +83,8 @@ function filtrarMapa(categoria) {
     }, 150);
 }
 
-function mostrarTodasLasTiendas() {
-    if (!miMapa) return;
-    
-    setTimeout(() => {
-        if (markersLayer) {
-            miMapa.removeLayer(markersLayer);
-        }
-        
-        markersLayer = L.layerGroup().addTo(miMapa);
-        
-        // Incluir todas las tiendas que tengan stock o que sean relevantes (excluir gruas/vulcanizacion ya que tienen su propio mapa)
-        const tiposMostrar = ['ferreterias', 'almacenes', 'tiendas', 'farmacias', 'petshops', 'puntos_verdes'];
-        const filtrados = locationsData.filter(loc => tiposMostrar.includes(loc.type));
-        
-        filtrados.forEach(loc => {
-            const originalIndex = locationsData.indexOf(loc);
-            crearMarcador(loc, originalIndex).addTo(markersLayer);
-        });
-        
-        if (filtrados.length > 0) {
-            const group = new L.featureGroup(markersLayer.getLayers());
-            miMapa.fitBounds(group.getBounds(), {padding: [30, 30], maxZoom: 15});
-        }
-    }, 150);
-}
-
-function intentarVerStock(index) {
-    const estaDesbloqueada = tiendasDesbloqueadasLista.some(t => t.originalIndex === index);
-    
-    if (estaDesbloqueada) {
-        abrirStock(index);
-    } else if (desbloqueosRestantes > 0) {
-        if (confirm(`Tienes ${desbloqueosRestantes} desbloqueos gratuitos restantes. ¿Deseas usar uno en esta tienda?`)) {
-            desbloqueosRestantes--;
-            abrirStock(index);
-        }
-    } else {
-        tiendaAfectadaTemporal = index;
-        const modal = document.getElementById('modal-pago-stock');
-        const btnPagar = document.getElementById('btn-pagar-stock');
-        
-        if (saldoUsuario >= 500) {
-            btnPagar.textContent = `Pagar $500 (Tienes $${saldoUsuario.toLocaleString('es-CL')})`;
-            btnPagar.onclick = () => confirmarPagoStock();
-            btnPagar.style.opacity = "1";
-            btnPagar.disabled = false;
-        } else {
-            btnPagar.textContent = `Saldo insuficiente ($${saldoUsuario.toLocaleString('es-CL')})`;
-            btnPagar.onclick = null;
-            btnPagar.style.opacity = "0.5";
-            btnPagar.disabled = true;
-        }
-        
-        modal.style.display = 'flex';
-    }
-}
-
-function cerrarPagoStock() {
-    document.getElementById('modal-pago-stock').style.display = 'none';
-}
-
-function confirmarPagoStock() {
-    if (saldoUsuario >= 500) {
-        saldoUsuario -= 500;
-        actualizarSaldoUI();
-        
-        desbloqueosRestantes = 3; // Otorga 3 desbloqueos adicionales
-        gruasDesbloqueadas = true; // Desbloquea gratuitamente asistencia en ruta
-        
-        cerrarPagoStock();
-        abrirStock(tiendaAfectadaTemporal);
-    } else {
-        alert("Saldo insuficiente");
-    }
-}
-
 function abrirStock(index) {
     const loc = locationsData[index];
-    
-    // Registrar para la cuenta regresiva de 1 hora en Inicio si no existe
-    const now = Date.now();
-    const existe = tiendasDesbloqueadasLista.find(x => x.originalIndex === index);
-    if (!existe) {
-        tiendasDesbloqueadasLista.push({ loc: loc, originalIndex: index, unlockTime: now });
-        actualizarTemporizadoresDesbloqueadas();
-    }
-
     const modal = document.getElementById('modal-stock');
     const title = document.getElementById('modal-stock-title');
     const list = document.getElementById('modal-stock-list');
@@ -194,7 +99,12 @@ function abrirStock(index) {
         const isLow = item.qty === 'Agotado' || item.qty === 'Lleno';
         const qtyColor = isLow ? '#EF4444' : '#2D8B71';
         
-
+        if (!isLow && loc.type !== 'puntos_verdes') {
+            row.style.cursor = 'pointer';
+            row.onclick = () => iniciarReserva(loc.name, item.item, item.precio);
+            row.style.boxShadow = "0 2px 4px rgba(0,0,0,0.02)";
+        }
+        
         row.innerHTML = `
             <div style="display: flex; flex-direction: column;">
                 <span style="font-weight: 600; color: #1E293B; font-size: 15px;">${item.item}</span>
@@ -220,108 +130,46 @@ function buscarProducto(query) {
     }
     
     query = query.toLowerCase().trim();
-    // Agrupar por nombre de producto exacto para no repetir
-    const productosEncontrados = {};
+    const resultados = [];
     
-    locationsData.forEach((loc) => {
-        if (loc.stock) {
-            loc.stock.forEach(stockItem => {
-                if (stockItem.item.toLowerCase().includes(query) && stockItem.qty !== 'Agotado') {
-                    if (!productosEncontrados[stockItem.item]) {
-                        productosEncontrados[stockItem.item] = {
-                            count: 0
-                        };
-                    }
-                    productosEncontrados[stockItem.item].count++;
-                }
-            });
-        }
+    locationsData.forEach((loc, locIndex) => {
+        loc.stock.forEach(stockItem => {
+            if (stockItem.item.toLowerCase().includes(query)) {
+                resultados.push({
+                    locIndex: locIndex,
+                    tienda: loc.name,
+                    item: stockItem.item,
+                    qty: stockItem.qty
+                });
+            }
+        });
     });
     
-    const items = Object.keys(productosEncontrados);
-    
-    if (items.length > 0) {
+    if (resultados.length > 0) {
         contenedor.innerHTML = '';
-        items.forEach(itemName => {
-            const count = productosEncontrados[itemName].count;
+        resultados.forEach(res => {
             const div = document.createElement('div');
             div.style.cssText = "padding: 12px 16px; border-bottom: 1px solid #F1F5F9; cursor: pointer; display: flex; flex-direction: column;";
-            div.onclick = () => abrirPagoBusqueda(itemName, count);
+            div.onclick = () => seleccionarProducto(res.locIndex);
             
             div.innerHTML = `
-                <span style="font-weight: 600; color: #1E293B; font-size: 14px;">${itemName}</span>
-                <span style="color: #64748B; font-size: 12px;">Encontrado en <b style="color: #2D8B71;">${count} tiendas</b></span>
+                <span style="font-weight: 600; color: #1E293B; font-size: 14px;">${res.item}</span>
+                <span style="color: #64748B; font-size: 12px;">En: ${res.tienda} • <b style="color: #2D8B71;">${res.qty}</b></span>
             `;
             
             contenedor.appendChild(div);
         });
         contenedor.style.display = 'block';
     } else {
-        contenedor.innerHTML = '<div style="padding: 12px 16px; color: #64748B; font-size: 13px; text-align: center;">No se encontraron resultados con stock</div>';
+        contenedor.innerHTML = '<div style="padding: 12px 16px; color: #64748B; font-size: 13px; text-align: center;">No se encontraron resultados</div>';
         contenedor.style.display = 'block';
     }
 }
 
-// Nueva función de calcular distancia
-function calcularDistancia(lat1, lon1, lat2, lon2) {
-    const R = 6371;
-    const dLat = (lat2 - lat1) * Math.PI / 180;
-    const dLon = (lon2 - lon1) * Math.PI / 180;
-    const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
-              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-              Math.sin(dLon/2) * Math.sin(dLon/2);
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-    return R * c;
-}
-
-let busquedaActualItem = "";
-let numTiendasMostradas = 3;
-let tiendasBuscadasCache = [];
-let tiendasDesbloqueadasLista = [];
-
-function abrirPagoBusqueda(itemName, count) {
+function seleccionarProducto(locIndex) {
     document.getElementById('resultados-busqueda').style.display = 'none';
-    busquedaActualItem = itemName;
-    const modal = document.getElementById('modal-pago-busqueda');
-    if (modal) {
-        document.getElementById('pago-busqueda-desc').innerHTML = `Hemos encontrado <b>${count} tiendas</b> con stock de <b>${itemName}</b>.<br><br>Paga $500 para ver las 3 tiendas más cercanas en el mapa.`;
-        
-        const btnPago = document.getElementById('btn-pagar-busqueda');
-        if (saldoUsuario >= 500) {
-            btnPago.textContent = `Pagar $500 (Tienes $${saldoUsuario.toLocaleString('es-CL')})`;
-            btnPago.onclick = () => confirmarPagoBusqueda();
-            btnPago.style.opacity = "1";
-            btnPago.disabled = false;
-        } else {
-            btnPago.textContent = `Saldo insuficiente ($${saldoUsuario.toLocaleString('es-CL')})`;
-            btnPago.onclick = null;
-            btnPago.style.opacity = "0.5";
-            btnPago.disabled = true;
-        }
-        
-        modal.style.display = 'flex';
-    }
-}
-
-function cerrarPagoBusqueda() {
-    const modal = document.getElementById('modal-pago-busqueda');
-    if (modal) modal.style.display = 'none';
-}
-
-function confirmarPagoBusqueda() {
-    if (saldoUsuario >= 500) {
-        saldoUsuario -= 500;
-        actualizarSaldoUI();
-        cerrarPagoBusqueda();
-        numTiendasMostradas = 3;
-        gruasDesbloqueadas = true; // Desbloquea gratuitamente asistencia en ruta
-        mostrarResultadosCercanos(busquedaActualItem);
-    } else {
-        alert("Saldo insuficiente");
-    }
-}
-
-function mostrarResultadosCercanos(itemName) {
+    document.getElementById('input-busqueda').value = '';
+    
     if (!miMapa) {
         document.querySelectorAll('.nav-item')[1].click(); // Forzamos abrir vista mapa si no está
     }
@@ -332,106 +180,161 @@ function mostrarResultadosCercanos(itemName) {
         }
         markersLayer = L.layerGroup().addTo(miMapa);
         
-        // Ubicación del usuario (Centro de Concepción)
-        const userLat = -36.826279;
-        const userLng = -73.049774;
+        const loc = locationsData[locIndex];
+        const marker = crearMarcador(loc, locIndex).addTo(markersLayer);
         
-        // Filtrar tiendas que tienen el producto con stock
-        const tiendasConStock = [];
-        locationsData.forEach((loc, originalIndex) => {
-            if (loc.stock) {
-                const hasItem = loc.stock.some(s => s.item === itemName && s.qty !== 'Agotado');
-                if (hasItem) {
-                    const dist = calcularDistancia(userLat, userLng, loc.lat, loc.lng);
-                    tiendasConStock.push({
-                        loc: loc,
-                        originalIndex: originalIndex,
-                        distancia: dist
-                    });
-                }
-            }
-        });
+        miMapa.setView([loc.lat, loc.lng], 16);
         
-        // Ordenar por distancia
-        tiendasConStock.sort((a, b) => a.distancia - b.distancia);
-        tiendasBuscadasCache = tiendasConStock;
-        
-        // Registrar tiendas desbloqueadas
-        const mostradas = tiendasBuscadasCache.slice(0, numTiendasMostradas);
-        const now = Date.now();
-        mostradas.forEach(t => {
-            const existe = tiendasDesbloqueadasLista.find(x => x.originalIndex === t.originalIndex);
-            if (existe) {
-                existe.unlockTime = now;
-            } else {
-                tiendasDesbloqueadasLista.push({ loc: t.loc, originalIndex: t.originalIndex, unlockTime: now });
-            }
-        });
-        actualizarTemporizadoresDesbloqueadas();
-        
-        renderizarTiendasCachadas();
+        setTimeout(() => {
+            marker.openPopup();
+        }, 300);
     }, 150);
 }
 
-function renderizarTiendasCachadas() {
-    if (markersLayer) {
-        miMapa.removeLayer(markersLayer);
-    }
-    markersLayer = L.layerGroup().addTo(miMapa);
-
-    const mostradas = tiendasBuscadasCache.slice(0, numTiendasMostradas);
+function actualizarPrecioReserva() {
+    if (!reservaActual) return;
+    const cantidad = parseInt(document.getElementById('input-cantidad').value) || 1;
+    const total = (reservaActual.precioUnitario || 0) * cantidad;
+    const totalStr = total > 0 ? `$${total.toLocaleString('es-CL')}` : '---';
     
-    mostradas.forEach(t => {
-        crearMarcador(t.loc, t.originalIndex).addTo(markersLayer);
+    document.getElementById('reserva-desc').innerHTML = `¿Deseas reservar <b>${reservaActual.itemName}</b> en <b>${reservaActual.tiendaNombre}</b>?<br><br><span style="font-size: 20px; font-weight: 800; color: #10B981;">Total: ${totalStr}</span>`;
+}
+
+function iniciarReserva(tiendaNombre, itemName, precioStr) {
+    let precioUnitario = 0;
+    if (precioStr) {
+        precioUnitario = parseInt(precioStr.replace('$', '').replace('.', '')) || 0;
+    }
+    reservaActual = { tiendaNombre, itemName, precioUnitario };
+    
+    document.getElementById('input-cantidad').value = 1;
+    actualizarPrecioReserva();
+    
+    const btnSaldo = document.getElementById('btn-reserva-saldo');
+    const btnSuscripcion = document.getElementById('btn-reserva-suscripcion');
+    
+    // Verificar Saldo
+    if (saldoUsuario >= 400) {
+        btnSaldo.style.display = 'block';
+        btnSaldo.textContent = `Pagar $400 con Saldo (Tienes $${saldoUsuario.toLocaleString('es-CL')})`;
+    } else {
+        btnSaldo.style.display = 'none';
+    }
+    
+    // Verificar Suscripción
+    if (tieneSuscripcion && usosSuscripcion > 0) {
+        btnSuscripcion.style.display = 'block';
+        btnSuscripcion.textContent = `Usar Suscripción (${usosSuscripcion} usos rest.)`;
+    } else {
+        btnSuscripcion.style.display = 'none';
+    }
+    
+    document.getElementById('modal-reserva').style.display = 'flex';
+}
+
+function cerrarReserva() {
+    document.getElementById('modal-reserva').style.display = 'none';
+    reservaActual = null;
+}
+
+function confirmarReserva(metodo) {
+    if (!reservaActual) return;
+    
+    const cantidad = parseInt(document.getElementById('input-cantidad').value) || 1;
+    
+    if (metodo === 'saldo') {
+        saldoUsuario -= 400;
+        actualizarSaldoUI();
+    } else if (metodo === 'suscripcion') {
+        usosSuscripcion -= 1;
+    }
+    
+    misReservas.push({
+        tiendaNombre: reservaActual.tiendaNombre,
+        itemName: `${cantidad}x ${reservaActual.itemName}`,
+        fecha: new Date(),
+        metodo: metodo
     });
     
-    if (mostradas.length > 0) {
-        const group = new L.featureGroup(markersLayer.getLayers());
-        miMapa.fitBounds(group.getBounds(), {padding: [30, 30], maxZoom: 16});
+    cerrarReserva();
+    cerrarStock();
+    
+    setActive(document.querySelectorAll('.nav-item')[2], 'vista-mis-reservas');
+    renderizarMisReservas();
+}
+
+function renderizarMisReservas() {
+    const contenedor = document.getElementById('lista-mis-reservas');
+    if (!contenedor) return;
+    
+    if (misReservas.length === 0) {
+        contenedor.innerHTML = '<div style="text-align: center; padding: 24px; color: #94A3B8; font-size: 14px;">No tienes reservas activas.</div>';
+        return;
+    }
+    
+    contenedor.innerHTML = '';
+    
+    const reservasReversas = [...misReservas].reverse();
+    
+    reservasReversas.forEach((reserva) => {
+        const timeString = reserva.fecha.getHours().toString().padStart(2, '0') + ':' + reserva.fecha.getMinutes().toString().padStart(2, '0');
+        const metodoText = reserva.metodo === 'saldo' ? 'Pagado con saldo' : 'Usó cupo de suscripción';
         
-        // Abrir popup de la más cercana
-        setTimeout(() => {
-            const layers = markersLayer.getLayers();
-            if (layers.length > 0) layers[0].openPopup();
-        }, 300);
-    }
-
-    const btnContainer = document.getElementById('container-desbloquear-mas');
-    if (btnContainer) {
-        if (tiendasBuscadasCache.length > numTiendasMostradas) {
-            btnContainer.style.display = 'block';
-        } else {
-            btnContainer.style.display = 'none';
-        }
-    }
+        const card = document.createElement('div');
+        card.style.cssText = "background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; box-shadow: 0 4px 6px rgba(0,0,0,0.02);";
+        
+        card.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                <div>
+                    <h3 style="font-size: 15px; font-weight: 700; color: #1E293B; margin: 0 0 2px 0;">${reserva.itemName}</h3>
+                    <p style="font-size: 13px; color: #64748B; margin: 0;">${reserva.tiendaNombre}</p>
+                </div>
+                <span style="font-size: 11px; color: #94A3B8; background: #F8FAFC; padding: 4px 8px; border-radius: 8px;">${timeString}</span>
+            </div>
+            <p style="font-size: 11px; color: #2D8B71; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 4px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                ${metodoText}
+            </p>
+            <button onclick="iniciarChatReserva('${reserva.tiendaNombre}', '${reserva.itemName}')" style="background: #F1F5F9; color: #1E293B; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px; font-weight: 600; font-size: 13px; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2D8B71" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                Contactar al proveedor
+            </button>
+        `;
+        contenedor.appendChild(card);
+    });
 }
 
-function desbloquearTiendaAdicional() {
-    if (saldoUsuario >= 250) {
-        if (confirm("¿Pagar $250 para desbloquear la siguiente tienda más cercana?")) {
-            saldoUsuario -= 250;
-            actualizarSaldoUI();
-            numTiendasMostradas++;
-            
-            const nuevaTienda = tiendasBuscadasCache[numTiendasMostradas - 1];
-            if (nuevaTienda) {
-                const now = Date.now();
-                const existe = tiendasDesbloqueadasLista.find(x => x.originalIndex === nuevaTienda.originalIndex);
-                if (existe) {
-                    existe.unlockTime = now;
-                } else {
-                    tiendasDesbloqueadasLista.push({ loc: nuevaTienda.loc, originalIndex: nuevaTienda.originalIndex, unlockTime: now });
-                }
-                actualizarTemporizadoresDesbloqueadas();
-            }
-
-            renderizarTiendasCachadas();
-        }
-    } else {
-        alert("Saldo insuficiente para desbloquear otra tienda.");
+function iniciarChatReserva(tiendaNombre, itemName) {
+    setActive(document.querySelectorAll('.nav-item')[2], 'vista-mensajes');
+    
+    const container = document.getElementById('chats-container');
+    if (!container) return;
+    
+    if (container.innerHTML.includes(`RESERVA: ${itemName}`)) {
+        alert('Abriendo chat existente con ' + tiendaNombre + '...');
+        return;
     }
+    
+    const div = document.createElement('div');
+    div.style.cssText = "background: #F1FDFB; border: 1px solid #2D8B71; border-radius: 16px; padding: 16px; margin-bottom: 12px; display: flex; gap: 12px; cursor: pointer; box-shadow: 0 4px 6px rgba(45,139,113,0.1); animation: slideUp 0.3s ease-out;";
+    div.onclick = () => alert('Abriendo chat con ' + tiendaNombre + '...');
+    
+    div.innerHTML = `
+        <div style="width: 48px; height: 48px; background-color: #E2F0ED; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #2D8B71; flex-shrink: 0;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+        </div>
+        <div style="flex: 1;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <h4 style="font-size: 15px; font-weight: 700; color: #1E293B; margin-bottom: 2px;">${tiendaNombre}</h4>
+                <span style="font-size: 11px; color: #2D8B71; font-weight: 700;">NUEVO</span>
+            </div>
+            <p style="font-size: 11px; color: #2D8B71; font-weight: 600; margin-bottom: 4px;">RESERVA: ${itemName}</p>
+            <p style="font-size: 13px; color: #64748B; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical;">Hola, he reservado este producto. ¿A qué hora puedo pasar a buscarlo?</p>
+        </div>
+    `;
+    
+    container.insertBefore(div, container.firstChild);
 }
-
 
 function setActive(element, viewId) {
     // 1. Quitar clase 'active' de todos los items de navegación
@@ -454,13 +357,8 @@ function setActive(element, viewId) {
         'vista-mensajes', 
         'vista-reclamos',
         'vista-verificador',
-        'vista-empresa-menu',
         'vista-empresa',
-        'vista-gruas',
-        'vista-registro-comercio',
-        'vista-registro-verificador',
-        'vista-registro-vulcanizacion',
-        'vista-registro-gruas'
+        'vista-mis-reservas'
     ];
 
     // 4. Ocultar todas las vistas de manera segura (evita errores si falta alguna)
@@ -486,21 +384,10 @@ function setActive(element, viewId) {
                     attribution: '&copy; OpenStreetMap contributors'
                 }).addTo(miMapa);
             }
-
-            if (!mapaGruas) {
-                mapaGruas = L.map('map-gruas').setView([-36.826279, -73.049774], 14);
-                
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    attribution: '&copy; OpenStreetMap contributors'
-                }).addTo(mapaGruas);
-
-                cargarMarcadoresGruas();
-            }
             
             // Allow container to render before invalidating size
             setTimeout(() => {
                 if(miMapa) miMapa.invalidateSize();
-                if(mapaGruas) mapaGruas.invalidateSize();
             }, 100);
         }
     } else {
@@ -522,41 +409,23 @@ function cambiarRol(rol) {
     body.classList.remove('theme-verificador', 'theme-empresa');
     
     // 2. Aplicar nuevo tema y redirigir
-    if (rol === 'empresa') {
+    if (rol === 'verificador') {
+        body.classList.add('theme-verificador');
+        setActive(document.querySelectorAll('.nav-item')[2], 'vista-verificador'); // Perfil index 2
+    } else if (rol === 'empresa') {
         body.classList.add('theme-empresa');
-        setActive(document.querySelectorAll('.nav-item')[2], 'vista-empresa-menu'); // Perfil index 2
+        setActive(document.querySelectorAll('.nav-item')[2], 'vista-empresa'); // Perfil index 2
     } else {
         // Usuario (default)
         setActive(document.querySelectorAll('.nav-item')[2], 'vista-perfil');
     }
 }
 
-function irASubRol(subrol) {
-    const body = document.body;
-    if (subrol === 'verificador') {
-        body.classList.add('theme-verificador');
-        setActive(document.querySelectorAll('.nav-item')[2], 'vista-verificador');
-    } else if (subrol === 'comercio') {
-        body.classList.add('theme-empresa');
-        setActive(document.querySelectorAll('.nav-item')[2], 'vista-empresa');
-    } else if (subrol === 'gruas' || subrol === 'vulcanizacion') {
-        body.classList.add('theme-empresa'); 
-        setActive(document.querySelectorAll('.nav-item')[2], 'vista-gruas');
-    }
-}
-
-function mostrarRegistro(tipo) {
-    setActive(null, 'vista-registro-' + tipo);
-}
-
-function completarRegistro(tipo) {
-    alert('Registro completado exitosamente.');
-    irASubRol(tipo);
-}
-
 function abrirPerfil(element) {
-    if (rolActual === 'empresa') {
-        setActive(element, 'vista-empresa-menu');
+    if (rolActual === 'verificador') {
+        setActive(element, 'vista-verificador');
+    } else if (rolActual === 'empresa') {
+        setActive(element, 'vista-empresa');
     } else {
         setActive(element, 'vista-perfil');
     }
@@ -631,13 +500,8 @@ function cerrarSesionApp() {
             'vista-mensajes', 
             'vista-reclamos',
             'vista-verificador',
-            'vista-empresa-menu',
             'vista-empresa',
-            'vista-gruas',
-            'vista-registro-comercio',
-            'vista-registro-verificador',
-            'vista-registro-vulcanizacion',
-            'vista-registro-gruas'
+            'vista-mis-reservas'
         ];
         
         vistas.forEach(id => {
@@ -652,352 +516,5 @@ function cerrarSesionApp() {
         
         // Limpiar botones activos del nav
         document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-    }
-}
-
-function actualizarTemporizadoresDesbloqueadas() {
-    const now = Date.now();
-    // Filtrar las que expiraron (1 hora = 3600000 ms)
-    tiendasDesbloqueadasLista = tiendasDesbloqueadasLista.filter(t => (now - t.unlockTime) < 3600000);
-    
-    const container = document.getElementById('contenedor-tiendas-desbloqueadas');
-    const listaHtml = document.getElementById('lista-tiendas-desbloqueadas');
-    
-    if (!container || !listaHtml) return;
-    
-    if (tiendasDesbloqueadasLista.length === 0) {
-        container.style.display = 'none';
-        return;
-    }
-    
-    container.style.display = 'block';
-    
-    let html = '';
-    tiendasDesbloqueadasLista.forEach(t => {
-        const remainingMs = 3600000 - (now - t.unlockTime);
-        const totalSegundos = Math.floor(remainingMs / 1000);
-        const minutos = Math.floor(totalSegundos / 60).toString().padStart(2, '0');
-        const segundos = (totalSegundos % 60).toString().padStart(2, '0');
-        
-        html += `
-        <div style="background: white; border-radius: 12px; padding: 12px; border: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.02);" onclick="abrirStock(${t.originalIndex})">
-            <div>
-                <h4 style="font-size: 14px; font-weight: 700; color: #1E293B; margin: 0 0 4px 0;">${t.loc.name}</h4>
-                <p style="font-size: 11px; color: #64748B; margin: 0;">Actualizado ${t.loc.lastUpdate}</p>
-            </div>
-            <div style="background: #FEE2E2; color: #EF4444; padding: 6px 10px; border-radius: 8px; font-weight: 700; font-size: 13px; font-family: monospace;">
-                ${minutos}:${segundos}
-            </div>
-        </div>`;
-    });
-    
-    listaHtml.innerHTML = html;
-}
-
-setInterval(actualizarTemporizadoresDesbloqueadas, 1000);
-
-function cargarMarcadoresGruas() {
-    if (markersGruasLayer) {
-        mapaGruas.removeLayer(markersGruasLayer);
-    }
-    
-    markersGruasLayer = L.layerGroup().addTo(mapaGruas);
-    
-    const serviciosVehiculos = locationsData.filter(loc => loc.type === 'gruas' || loc.type === 'vulcanizacion');
-    
-    serviciosVehiculos.forEach(loc => {
-        const isOnline = loc.status === 'En Línea';
-        const isVulca = loc.type === 'vulcanizacion';
-        const color = isOnline ? '#F59E0B' : '#94A3B8'; // Naranja si en linea, Gris si no
-        const iconEmoji = isVulca ? '🔧' : '🛻';
-        const originalIndex = locationsData.indexOf(loc);
-        
-        const markerHtmlStyles = `
-            background-color: ${color};
-            width: 1.5rem;
-            height: 1.5rem;
-            display: block;
-            left: -0.75rem;
-            top: -0.75rem;
-            position: relative;
-            border-radius: 50%;
-            border: 2px solid #FFFFFF;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 10px;
-        `;
-        
-        const customIcon = L.divIcon({
-            className: "custom-pin",
-            iconAnchor: [0, 12],
-            labelAnchor: [0, 0],
-            popupAnchor: [0, -12],
-            html: `<span style="${markerHtmlStyles}">${iconEmoji}</span>`
-        });
-        
-        let popupContent = `<div style="text-align:center; padding-bottom:4px;">`;
-        popupContent += `<b style="font-size:14px; color:#1E293B; display:block; margin-bottom:4px;">${loc.name}</b>`;
-        popupContent += `<span style="color:#64748B; font-size:11px; display:block;">Tipo: ${loc.modelo}</span>`;
-        popupContent += `<span style="color:#64748B; font-size:11px; display:block;">Para: <b>${loc.capacidad}</b></span>`;
-        popupContent += `<span style="color:#64748B; font-size:11px; display:block;">Capacidad: <b>${loc.pesoMax}</b></span>`;
-        popupContent += `<span style="color:${color}; font-weight:700; font-size:12px; display:block; margin-top:4px;">${loc.status}</span>`;
-        popupContent += `<span style="color:#439B8F; font-weight:600; font-size:11px; display:block; margin-top:2px;">Últ. act: ${loc.lastUpdate}</span>`;
-        
-        let btnAction;
-        if (isVulca) {
-            btnAction = isOnline ? `solicitarVulcaOnline(${originalIndex})` : `solicitarVulcaOffline(${originalIndex})`;
-        } else {
-            btnAction = isOnline ? `solicitarGruaOnline(${originalIndex})` : `solicitarGruaOffline(${originalIndex})`;
-        }
-        
-        let btnColor = isOnline ? '#F59E0B' : '#94A3B8';
-        let btnText = isVulca ? 'Solicitar Vulcanización' : 'Solicitar Grúa';
-        
-        popupContent += `<button onclick="${btnAction}" style="margin-top:10px; background: ${btnColor}; color: white; border: none; padding: 6px 14px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.1); width: 100%;">${btnText}</button>`;
-        
-        popupContent += `</div>`;
-        
-        L.marker([loc.lat, loc.lng], {icon: customIcon}).bindPopup(popupContent).addTo(markersGruasLayer);
-    });
-}
-
-function slideMap(index) {
-    if (index === 1 && !gruasDesbloqueadas) {
-        abrirPagoGruas();
-        return;
-    }
-
-    const track = document.getElementById('map-slider-track');
-    const dot0 = document.getElementById('dot-map-0');
-    const dot1 = document.getElementById('dot-map-1');
-    
-    if (index === 0) {
-        track.style.transform = 'translateX(0%)';
-        dot0.style.background = '#2D8B71';
-        dot0.style.color = 'white';
-        dot0.style.boxShadow = '0 2px 8px rgba(45, 139, 113, 0.3)';
-        
-        dot1.style.background = 'transparent';
-        dot1.style.color = '#64748B';
-        dot1.style.boxShadow = 'none';
-        
-        setTimeout(() => { if(miMapa) miMapa.invalidateSize(); }, 300);
-    } else {
-        track.style.transform = 'translateX(-50%)';
-        dot0.style.background = 'transparent';
-        dot0.style.color = '#64748B';
-        dot0.style.boxShadow = 'none';
-        
-        dot1.style.background = '#2D8B71';
-        dot1.style.color = 'white';
-        dot1.style.boxShadow = '0 2px 8px rgba(45, 139, 113, 0.3)';
-        
-        setTimeout(() => { if(mapaGruas) mapaGruas.invalidateSize(); }, 300);
-    }
-}
-
-function abrirPagoGruas() {
-    const modal = document.getElementById('modal-pago-gruas');
-    if (modal) {
-        const btnPago = document.getElementById('btn-pagar-gruas');
-        if (saldoUsuario >= 500) {
-            btnPago.textContent = `Pagar $500 (Tienes $${saldoUsuario.toLocaleString('es-CL')})`;
-            btnPago.onclick = () => confirmarPagoGruas();
-            btnPago.style.opacity = "1";
-            btnPago.disabled = false;
-        } else {
-            btnPago.textContent = `Saldo insuficiente ($${saldoUsuario.toLocaleString('es-CL')})`;
-            btnPago.onclick = null;
-            btnPago.style.opacity = "0.5";
-            btnPago.disabled = true;
-        }
-        modal.style.display = 'flex';
-    }
-}
-
-function cerrarPagoGruas() {
-    const modal = document.getElementById('modal-pago-gruas');
-    if (modal) modal.style.display = 'none';
-}
-
-function confirmarPagoGruas() {
-    if (saldoUsuario >= 500) {
-        saldoUsuario -= 500;
-        actualizarSaldoUI();
-        gruasDesbloqueadas = true;
-        cerrarPagoGruas();
-        slideMap(1);
-    } else {
-        alert("Saldo insuficiente");
-    }
-}
-
-function agregarAsistenciaReciente(index) {
-    const loc = locationsData[index];
-    const now = Date.now();
-    const existe = asistenciasSolicitadasLista.find(x => x.originalIndex === index);
-    if (existe) {
-        existe.requestTime = now;
-    } else {
-        asistenciasSolicitadasLista.push({ loc: loc, originalIndex: index, requestTime: now });
-    }
-    actualizarAsistenciasSolicitadas();
-}
-
-function actualizarAsistenciasSolicitadas() {
-    const container = document.getElementById('contenedor-asistencias-solicitadas');
-    const listaHtml = document.getElementById('lista-asistencias-solicitadas');
-    
-    if (!container || !listaHtml) return;
-    
-    if (asistenciasSolicitadasLista.length === 0) {
-        container.style.display = 'none';
-        return;
-    }
-    
-    container.style.display = 'block';
-    
-    let html = '';
-    const ordenadas = [...asistenciasSolicitadasLista].sort((a, b) => b.requestTime - a.requestTime);
-    
-    ordenadas.forEach(item => {
-        const t = item.loc;
-        const isOnline = t.status === 'En Línea';
-        const color = isOnline ? '#F59E0B' : '#94A3B8';
-        const iconEmoji = t.type === 'vulcanizacion' ? '🔧' : '🛻';
-        
-        let onClickAction;
-        if (t.type === 'vulcanizacion') {
-            onClickAction = isOnline ? `solicitarVulcaOnline(${item.originalIndex})` : `solicitarVulcaOffline(${item.originalIndex})`;
-        } else {
-            onClickAction = isOnline ? `solicitarGruaOnline(${item.originalIndex})` : `solicitarGruaOffline(${item.originalIndex})`;
-        }
-        
-        html += `
-            <div onclick="${onClickAction}" style="background: white; border: 1px solid #E2E8F0; border-radius: 16px; padding: 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.02); transition: transform 0.2s;">
-                <div style="display: flex; align-items: center; gap: 12px;">
-                    <div style="width: 40px; height: 40px; background: #F8FAFC; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px;">
-                        ${iconEmoji}
-                    </div>
-                    <div>
-                        <h4 style="margin: 0; font-size: 14px; color: #1E293B; font-weight: 700;">${t.name}</h4>
-                        <p style="margin: 4px 0 0; font-size: 12px; color: #64748B;">Técnico: ${t.conductor}</p>
-                    </div>
-                </div>
-                <div style="text-align: right;">
-                    <span style="font-size: 12px; font-weight: 600; color: ${color}; background: ${color}20; padding: 4px 8px; border-radius: 8px;">
-                        ${t.status}
-                    </span>
-                    <p style="margin: 4px 0 0; font-size: 11px; color: #94A3B8;">${t.telefono}</p>
-                </div>
-            </div>
-        `;
-    });
-    
-    listaHtml.innerHTML = html;
-}
-
-function solicitarGruaOffline(index) {
-    agregarAsistenciaReciente(index);
-    const modal = document.getElementById('modal-grua-offline');
-    if (modal) modal.style.display = 'flex';
-}
-
-function cerrarModalGruaOffline() {
-    const modal = document.getElementById('modal-grua-offline');
-    if (modal) modal.style.display = 'none';
-}
-
-function solicitarGruaOnline(index) {
-    agregarAsistenciaReciente(index);
-    const loc = locationsData[index];
-    const modal = document.getElementById('modal-grua-online');
-    if (modal) {
-        document.getElementById('grua-conductor-nombre').textContent = loc.conductor;
-        document.getElementById('grua-conductor-telefono').textContent = loc.telefono;
-        modal.style.display = 'flex';
-    }
-}
-
-function cerrarModalGruaOnline() {
-    const modal = document.getElementById('modal-grua-online');
-    if (modal) modal.style.display = 'none';
-}
-
-function enviarMensajeGrua() {
-    const input = document.getElementById('input-chat-grua');
-    const container = document.getElementById('chat-messages-grua');
-    if (input.value.trim() !== '') {
-        const msgDiv = document.createElement('div');
-        msgDiv.style.cssText = "background: #2D8B71; color: white; padding: 8px 12px; border-radius: 12px 12px 0 12px; margin-bottom: 8px; align-self: flex-end; max-width: 80%; font-size: 13px;";
-        msgDiv.textContent = input.value;
-        container.appendChild(msgDiv);
-        input.value = '';
-        container.scrollTop = container.scrollHeight;
-    }
-}
-
-function solicitarVulcaOffline(index) {
-    agregarAsistenciaReciente(index);
-    const modal = document.getElementById('modal-vulca-offline');
-    if (modal) modal.style.display = 'flex';
-}
-
-function cerrarModalVulcaOffline() {
-    const modal = document.getElementById('modal-vulca-offline');
-    if (modal) modal.style.display = 'none';
-}
-
-function solicitarVulcaOnline(index) {
-    agregarAsistenciaReciente(index);
-    const loc = locationsData[index];
-    const modal = document.getElementById('modal-vulca-online');
-    if (modal) {
-        document.getElementById('vulca-tecnico-nombre').textContent = loc.conductor;
-        document.getElementById('vulca-tecnico-telefono').textContent = loc.telefono;
-        modal.style.display = 'flex';
-    }
-}
-
-function cerrarModalVulcaOnline() {
-    const modal = document.getElementById('modal-vulca-online');
-    if (modal) modal.style.display = 'none';
-}
-
-function enviarMensajeVulca() {
-    const input = document.getElementById('input-chat-vulca');
-    const container = document.getElementById('chat-messages-vulca');
-    if (input.value.trim() !== '') {
-        const msgDiv = document.createElement('div');
-        msgDiv.style.cssText = "background: #2D8B71; color: white; padding: 8px 12px; border-radius: 12px 12px 0 12px; margin-bottom: 8px; align-self: flex-end; max-width: 80%; font-size: 13px;";
-        msgDiv.textContent = input.value;
-        container.appendChild(msgDiv);
-        input.value = '';
-        container.scrollTop = container.scrollHeight;
-    }
-}
-
-function filtrarChats(query) {
-    const contenedor = document.getElementById('chats-container');
-    if (!contenedor) return;
-    
-    query = query.toLowerCase().trim();
-    
-    const chats = contenedor.children;
-    
-    for (let i = 0; i < chats.length; i++) {
-        const chat = chats[i];
-        const h4 = chat.querySelector('h4');
-        if (h4) {
-            const name = h4.textContent.toLowerCase();
-            if (name.includes(query)) {
-                chat.style.display = 'flex';
-            } else {
-                chat.style.display = 'none';
-            }
-        }
     }
 }
