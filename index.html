@@ -404,7 +404,38 @@
                         <input type="text" placeholder="Ej: 12.345.678-9" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box;">
                         
                         <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Teléfono</label>
-                        <input type="tel" placeholder="Ej: +56 9 1234 5678" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 24px; background-color: #F8FAFC; box-sizing: border-box;">
+                        <input type="tel" placeholder="Ej: +56 9 1234 5678" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box;">
+
+                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Banco</label>
+                        <select style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box; -webkit-appearance: none; appearance: none;">
+                            <option value="" disabled selected>Selecciona tu banco</option>
+                            <option value="banco_estado">BancoEstado</option>
+                            <option value="banco_chile">Banco de Chile</option>
+                            <option value="banco_santander">Banco Santander</option>
+                            <option value="bci">BCI</option>
+                            <option value="scotiabank">Scotiabank</option>
+                            <option value="itau">Itaú</option>
+                            <option value="banco_falabella">Banco Falabella</option>
+                            <option value="banco_ripley">Banco Ripley</option>
+                            <option value="banco_security">Banco Security</option>
+                            <option value="banco_consorcio">Banco Consorcio</option>
+                            <option value="banco_internacional">Banco Internacional</option>
+                            <option value="banco_bice">Banco BICE</option>
+                            <option value="tenpo">Tenpo</option>
+                            <option value="mach">MACH</option>
+                        </select>
+
+                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Tipo de cuenta</label>
+                        <select style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 16px; background-color: #F8FAFC; box-sizing: border-box; -webkit-appearance: none; appearance: none;">
+                            <option value="" disabled selected>Selecciona tipo de cuenta</option>
+                            <option value="cuenta_rut">Cuenta RUT</option>
+                            <option value="cuenta_corriente">Cuenta Corriente</option>
+                            <option value="cuenta_vista">Cuenta Vista / Chequera Electrónica</option>
+                            <option value="cuenta_ahorro">Cuenta de Ahorro</option>
+                        </select>
+
+                        <label style="font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 8px; display: block;">Número de cuenta</label>
+                        <input type="text" placeholder="Ej: 123456789" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; font-family: inherit; font-size: 14px; margin-bottom: 24px; background-color: #F8FAFC; box-sizing: border-box;">
 
                         <button onclick="completarRegistro('verificador')" style="background: #2D8B71; color: white; border: none; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 14px; width: 100%; cursor: pointer;">Registrar Verificador</button>
                     </div>
