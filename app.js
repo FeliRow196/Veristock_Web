@@ -58,6 +58,8 @@ function crearMarcador(loc, originalIndex) {
     
     if (loc.type !== 'puntos_verdes') {
         popupContent += `<button onclick="intentarVerStock(${originalIndex})" style="margin-top:10px; background: #2D8B71; color: white; border: none; padding: 6px 14px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; box-shadow: 0 2px 4px rgba(45,139,113,0.3); width: 100%;">Visualizar Stock</button>`;
+    } else if (loc.type === 'puntos_verdes' && loc.beneficios) {
+        popupContent += `<button onclick="abrirBeneficios(${originalIndex})" style="margin-top:10px; background: #22C55E; color: white; border: none; padding: 6px 14px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; box-shadow: 0 2px 4px rgba(34,197,94,0.3); width: 100%;">Ver Beneficios 🎁</button>`;
     }
     
     popupContent += `</div>`;
@@ -210,6 +212,38 @@ function abrirStock(index) {
 
 function cerrarStock() {
     document.getElementById('modal-stock').style.display = 'none';
+}
+
+function abrirBeneficios(index) {
+    const loc = locationsData[index];
+    const modal = document.getElementById('modal-beneficios');
+    const title = document.getElementById('modal-beneficios-title');
+    const list = document.getElementById('modal-beneficios-list');
+    
+    title.textContent = "Beneficios: " + loc.name;
+    list.innerHTML = "";
+    
+    if (loc.beneficios) {
+        loc.beneficios.forEach(ben => {
+            const row = document.createElement('div');
+            row.style.cssText = "display: flex; gap: 12px; padding: 16px; background: #F8FAFC; border-radius: 16px; border: 1px solid #E2E8F0; margin-bottom: 8px;";
+            
+            row.innerHTML = `
+                <div style="font-size: 24px; padding-top: 2px;">${ben.icono || '🎁'}</div>
+                <div style="display: flex; flex-direction: column;">
+                    <span style="font-weight: 700; color: #1E293B; font-size: 15px; margin-bottom: 4px;">${ben.titulo}</span>
+                    <span style="font-size: 13px; color: #64748B; line-height: 1.4;">${ben.desc}</span>
+                </div>
+            `;
+            list.appendChild(row);
+        });
+    }
+    
+    modal.style.display = 'flex';
+}
+
+function cerrarBeneficios() {
+    document.getElementById('modal-beneficios').style.display = 'none';
 }
 
 function buscarProducto(query) {

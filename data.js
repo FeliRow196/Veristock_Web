@@ -132,39 +132,41 @@ const locationsData = [
     },
 
     // --- PUNTOS VERDES ---
-    { type: 'puntos_verdes', name: 'Punto Verde Plaza Independencia', lat: -36.826279, lng: -73.049774, color: '#22C55E', lastUpdate: 'hace 3 días', horario: 'Abierto 24 hrs', 
-      stock: [
-          {item: 'Contenedor Vidrio', qty: '50% Capacidad', precio: '$11.800'}, {item: 'Contenedor Cartón', qty: 'Lleno', precio: '$1.200'}, {item: 'Contenedor Plástico', qty: '80% Capacidad', precio: '$17.500'}
+    { type: 'puntos_verdes', name: 'Punto Verde Falabella - Mall Plaza', lat: -36.826279, lng: -73.049774, color: '#22C55E', lastUpdate: 'hace 3 días', horario: 'Abierto 24 hrs', 
+      beneficios: [
+          {titulo: 'Recicla tu notebook', desc: 'Recicla tu notebook usado, incluso si no funciona, y recibe hasta 100.000 pesos de descuento en un notebook nuevo. Válido hasta el 30 de septiembre.', icono: '💻'},
+          {titulo: 'Cupón 15% Descuento', desc: 'Por cada 3 kilos de cartón o papel, recibe un cupón de 15% de descuento en la sección librería.', icono: '🎟️'}
       ] 
     },
     { type: 'puntos_verdes', name: 'Reciclaje Universidad de Concepción', lat: -36.829, lng: -73.038, color: '#22C55E', lastUpdate: 'hace 1 hora', horario: '08:00 - 20:00', 
-      stock: [
-          {item: 'Contenedor Vidrio', qty: 'Disponible', precio: '$23.500'}, {item: 'Contenedor Cartón', qty: '20% Capacidad', precio: '$18.900'}, {item: 'Contenedor Plástico', qty: '40% Capacidad', precio: '$24.100'}
+      beneficios: [
+          {titulo: 'Regalo Ecológico', desc: 'Trae 10 botellas de plástico y llévate una bolsa reutilizable de regalo.', icono: '🛍️'},
+          {titulo: 'Convenio Biblioteca', desc: 'Recicla tus apuntes antiguos y obtén horas extra de préstamo de libros exclusivos.', icono: '📚'}
       ] 
     },
     { type: 'puntos_verdes', name: 'Punto Limpio Parque Ecuador', lat: -36.823, lng: -73.040, color: '#22C55E', lastUpdate: 'ayer', horario: 'Abierto 24 hrs', 
-      stock: [
-          {item: 'Contenedor Vidrio', qty: 'Lleno', precio: '$16.900'}, {item: 'Contenedor Cartón', qty: '60% Capacidad', precio: '$24.200'}, {item: 'Contenedor Plástico', qty: '30% Capacidad', precio: '$2.900'}
+      beneficios: [
+          {titulo: 'Sorteo Bicicleta', desc: 'Deposita tus envases de vidrio y participa en el sorteo mensual de una bicicleta Trek.', icono: '🚲'}
       ] 
     },
     { type: 'puntos_verdes', name: 'Reciclaje San Pedro de la Paz', lat: -36.838, lng: -73.102, color: '#22C55E', lastUpdate: 'hace 5 horas', horario: '09:00 - 18:00', 
-      stock: [
-          {item: 'Contenedor Vidrio', qty: 'Disponible', precio: '$9.100'}, {item: 'Contenedor Cartón', qty: 'Lleno', precio: '$8.800'}, {item: 'Contenedor Plástico', qty: '70% Capacidad', precio: '$10.400'}
+      beneficios: [
+          {titulo: 'Descuento Transporte', desc: 'Recicla tus latas de aluminio y suma saldo automático en tu tarjeta de transporte público.', icono: '🚌'}
       ] 
     },
     { type: 'puntos_verdes', name: 'Punto Ecológico Barrio Norte', lat: -36.808, lng: -73.048, color: '#22C55E', lastUpdate: 'hace 2 días', horario: 'Abierto 24 hrs', 
-      stock: [
-          {item: 'Contenedor Vidrio', qty: '10% Capacidad', precio: '$21.500'}, {item: 'Contenedor Cartón', qty: '25% Capacidad', precio: '$18.600'}, {item: 'Contenedor Plástico', qty: '50% Capacidad', precio: '$10.600'}
+      beneficios: [
+          {titulo: 'Plantas Gratis', desc: 'Por cada kilo de residuos orgánicos, te regalamos un almácigo para tu huerto.', icono: '🌱'}
       ] 
     },
     { type: 'puntos_verdes', name: 'Punto Limpio Lomas de San Andrés', lat: -36.810, lng: -73.060, color: '#22C55E', lastUpdate: 'hace 10 horas', horario: '08:30 - 18:30', 
-      stock: [
-          {item: 'Contenedor Vidrio', qty: '40% Capacidad', precio: '$5.500'}, {item: 'Contenedor Cartón', qty: 'Lleno', precio: '$12.000'}, {item: 'Contenedor Plástico', qty: '10% Capacidad', precio: '$8.200'}
+      beneficios: [
+          {titulo: '2x1 en Cine', desc: 'Trae tus pilas usadas y llévate una entrada 2x1 para el Cinepolis.', icono: '🎬'}
       ] 
     },
     { type: 'puntos_verdes', name: 'Centro de Reciclaje Collao', lat: -36.820, lng: -73.030, color: '#22C55E', lastUpdate: 'hace 1 día', horario: 'Abierto 24 hrs', 
-      stock: [
-          {item: 'Contenedor Vidrio', qty: 'Disponible', precio: '$15.000'}, {item: 'Contenedor Cartón', qty: '80% Capacidad', precio: '$14.000'}, {item: 'Contenedor Plástico', qty: '60% Capacidad', precio: '$9.000'}
+      beneficios: [
+          {titulo: 'Puntos Veristock', desc: 'Recicla tus envases Tetra Pak y multiplica x2 tus puntos en la aplicación.', icono: '⭐'}
       ] 
     },
 
