@@ -6,14 +6,14 @@
 
 Antes de salir de casa, revisa qué negocio cercano tiene lo que buscas.
 
-[![Demo](https://img.shields.io/badge/Demo-en%20vivo-2D8B71?logo=githubpages&logoColor=white)](https://felirow196.github.io/veristock-mvp_or/)
+[![Demo](https://img.shields.io/badge/Demo-en%20vivo-2D8B71?logo=githubpages&logoColor=white)](https://felirow196.github.io/Veristock_Web/)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
 ![Leaflet](https://img.shields.io/badge/Leaflet-199900?logo=leaflet&logoColor=white)
 ![Estado](https://img.shields.io/badge/estado-MVP-orange)
 
-### [👉 Probar la demo](https://felirow196.github.io/veristock-mvp_or/)
+### [👉 Probar la demo](https://felirow196.github.io/Veristock_Web/)
 
 </div>
 
@@ -78,8 +78,8 @@ El mapa usa [Leaflet](https://leafletjs.com/) con datos de [OpenStreetMap](https
 No necesita instalación. Clona el repositorio y abre `index.html` en el navegador, o levanta un servidor local:
 
 ```bash
-git clone https://github.com/FeliRow196/veristock-mvp_or.git
-cd veristock-mvp_or
+git clone https://github.com/FeliRow196/Veristock_Web.git
+cd Veristock_Web
 python -m http.server 8000
 ```
 
